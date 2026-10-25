@@ -11,14 +11,16 @@ export default function ParityStep({ value, onChange }: ParityStepProps) {
     <div className="lk-step">
       <div className="lk-step-head">
         <span className="lk-step-no">1</span>
-        <span className="lk-step-tt">Chọn lần mang thai</span>
+        <span id="lk-parity-title" className="lk-step-tt">Chọn lần mang thai</span>
       </div>
-      <div className="lk-toggle">
+      <div className="lk-toggle" role="group" aria-labelledby="lk-parity-title">
         <ToggleButton active={value === "so"} onClick={() => onChange("so")}>
-          👶 Con so<br />(lần đầu)
+          <span className="tw-n">👶 Con so</span>
+          <span className="tw-d">Lần đầu</span>
         </ToggleButton>
         <ToggleButton active={value === "da"} onClick={() => onChange("da")}>
-          🤱 Con dạ<br />(từ lần 2)
+          <span className="tw-n">🤱 Con dạ</span>
+          <span className="tw-d">Từ lần 2</span>
         </ToggleButton>
       </div>
     </div>

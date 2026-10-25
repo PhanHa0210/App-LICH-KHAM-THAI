@@ -1,4 +1,5 @@
 import type { TwinKey } from "@/lib/schedule/types";
+import ToggleButton from "@/components/ui/ToggleButton";
 
 const TWIN_OPTIONS = [
   { key: "don",  name: "🤰 Thai đơn",                      desc: "(1 thai nhi)" },
@@ -17,19 +18,19 @@ export default function TwinStep({ value, onChange }: TwinStepProps) {
     <div className="lk-step">
       <div className="lk-step-head">
         <span className="lk-step-no">2</span>
-        <span className="lk-step-tt">Chọn loại thai kỳ</span>
+        <span id="lk-twin-title" className="lk-step-tt">Chọn loại thai kỳ</span>
       </div>
-      <div className="lk-twin">
+      <div className="lk-twin" role="group" aria-labelledby="lk-twin-title">
         {TWIN_OPTIONS.map(({ key, name, desc }) => (
-          <button
+          <ToggleButton
             key={key}
-            type="button"
-            className={`lk-twbtn ${key}${value === key ? " on" : ""}`}
+            variant="twin"
+            active={value === key}
             onClick={() => onChange(key)}
           >
             <span className="tw-n">{name}</span>
             <span className="tw-d">{desc}</span>
-          </button>
+          </ToggleButton>
         ))}
       </div>
     </div>
