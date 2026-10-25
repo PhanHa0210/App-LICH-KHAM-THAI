@@ -1,0 +1,577 @@
+<div id="lckt">
+    <div class="lk-wrap">
+    
+    <div class="lk-head">
+      <h2>Lịch Khám Thai & Những điều lưu ý</h2>
+      <p>BSCKII: Nguyễn Trọng Hùng - Bệnh Viện Phụ Sản Trung Ương</p>
+    </div>
+    
+    <div class="lk-card">
+      <div class="lk-label">Loại thai kỳ</div>
+      <div class="lk-twin">
+        <button class="lk-twbtn don on" id="lkTdon" onclick="lkTwin('don')"><span class="tw-n">🤰 Thai đơn</span><span class="tw-d">1 thai nhi</span></button>
+        <button class="lk-twbtn dcda" id="lkTdcda" onclick="lkTwin('dcda')"><span class="tw-n">👥 Song thai DCDA</span><span class="tw-d">2 bánh nhau · 2 buồng ối</span></button>
+        <button class="lk-twbtn mcda" id="lkTmcda" onclick="lkTwin('mcda')"><span class="tw-n">👥 Song thai MCDA</span><span class="tw-d">1 bánh nhau · 2 buồng ối</span></button>
+        <button class="lk-twbtn mcma" id="lkTmcma" onclick="lkTwin('mcma')"><span class="tw-n">⚠️ Song thai MCMA</span><span class="tw-d">1 bánh nhau · 1 buồng ối</span></button>
+      </div>
+      <div class="lk-label">Lần mang thai</div>
+      <div class="lk-toggle">
+        <button class="lk-tbtn on" id="lkBso" onclick="lkPar('so')">👶 Con so (lần đầu)</button>
+        <button class="lk-tbtn" id="lkBda" onclick="lkPar('da')">🤱 Con dạ (từ lần 2)</button>
+      </div>
+      <div class="lk-row">
+        <div class="lk-field"><label>Ngày dự sinh (EDD)</label><input type="date" id="lkEdd"></div>
+        <div class="lk-field"><label>Ngày hôm nay</label><input type="date" id="lkTdy"></div>
+        <button class="lk-btn" onclick="lkGen()">Tạo lịch</button>
+      </div>
+    </div>
+    
+    <div id="lkWarn" class="lk-warn" style="display:none">
+      <div class="lk-warn-t">⚠️ Song thai MCMA – Nguy cơ rất cao, cần trung tâm chuyên sâu</div>
+      <div class="lk-warn-b">Song thai MCMA (1 bánh nhau, 1 buồng ối) hiếm gặp (~1% song thai) và nguy cơ cao nhất vì không có màng ngăn bảo vệ 2 thai. Lịch dưới đây chỉ mang tính <strong>tham khảo</strong>. Trường hợp MCMA <strong>bắt buộc</strong> được quản lý tại trung tâm y học bào thai chuyên sâu, thường nhập viện từ tuần 26–28 và sinh tại 32–34 tuần. <strong>Vui lòng tham khảo ý kiến bác sĩ chuyên khoa trực tiếp.</strong></div>
+    </div>
+    
+    <div id="lkGB" class="lk-gcalbar" style="display:none">
+      <button class="lk-gcal-all" onclick="lkAllGcal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 📲 Lưu toàn bộ lịch khám vào điện thoại</button>
+    </div>
+    
+    <div id="lkRes">
+      <div class="lk-emp">
+        <h3>Nhập ngày dự sinh để tạo lịch</h3>
+        <p>Hỗ trợ thai đơn và song thai (DCDA / MCDA / MCMA)<br>Mốc khám, siêu âm, xét nghiệm, vaccine · Con so và con dạ</p>
+      </div>
+    </div>
+    
+    <div class="lk-ref">
+      <div class="lk-ref-t">📚 Tài liệu tham khảo</div>
+      <ol>
+        <li>ISUOG Practice Guidelines: role of ultrasound in twin pregnancy. <em>Ultrasound Obstet Gynecol.</em> 2016;47(2):247–263.</li>
+        <li>RCOG Green-top Guideline No. 51: Management of Monochorionic Twin Pregnancy. 2016.</li>
+        <li>ACOG Practice Bulletin No. 169: Multifetal Gestations: Twin, Triplet, and Higher-Order Multifetal Pregnancies. <em>Obstet Gynecol.</em> 2016.</li>
+        <li>NICE Guideline NG137: Twin and triplet pregnancy. National Institute for Health and Care Excellence. 2019.</li>
+        <li>Bộ Y tế Việt Nam. Hướng dẫn quốc gia về các dịch vụ chăm sóc sức khỏe sinh sản. 2021.</li>
+      </ol>
+      <div class="lk-disc">⚠️ <strong>Tuyên bố miễn trách nhiệm:</strong> Công cụ này chỉ mang tính tham khảo cho thai kỳ <strong>không biến chứng</strong>. Mọi quyết định lâm sàng phải được thực hiện bởi bác sĩ chuyên khoa. Nếu thai kỳ có nguy cơ cao hoặc biến chứng, vui lòng tham khảo trực tiếp với bác sĩ y học bào thai.</div>
+    </div>
+    
+    </div>
+    </div>
+    
+    <script>
+    (function(){
+    // ── DATA ──────────────────────────────────────────────────────────────
+    // BASE: áp dụng cho tất cả các loại thai, nội dung thích nghi theo loại
+    // us_dcda / us_mcda: nội dung siêu âm bổ sung cho từng loại
+    // note_dcda / note_mcda / note_mcma: ghi chú đặc thù
+    var B=[
+      {w:6,rng:"5 – 8 tuần",imp:true,sf:null,
+       nm:"Khám xác nhận thai – lần đầu",
+       tg:[{l:"Siêu âm",c:"b"},{l:"XN máu",c:"p"},{l:"Thăm khám",c:""}],
+       us:["Xác định thai trong tử cung (loại trừ thai ngoài tử cung)","Xác nhận tim thai (tuần 6–7)","Đếm số lượng thai","Đo chiều dài đầu mông (CRL) – tính tuổi thai chính xác"],
+       us_tw:["Xác nhận số lượng thai, dự đoán sơ bộ chorionicity (sẽ xác nhận 11–14 tuần)"],
+       us_dc:null,
+       us_mc:null,
+       bl_s:["Công thức máu (CBC)","Nhóm máu ABO + Rh","Rubella IgM và IgG","TORCH: Toxoplasma, CMV, Herpes simplex","Viêm gan B (HBsAg) + viêm gan C (Anti-HCV)","HIV","Giang mai (RPR/TPHA)","Đường huyết lúc đói (FPG)","Tổng phân tích nước tiểu"],
+       bl_d:["Công thức máu (CBC)","<span class='sk'>Nhóm máu ABO + Rh</span> <span class='dn'>— bỏ nếu đã có</span>","<span class='sk'>Rubella IgM/IgG</span> <span class='dn'>— bỏ nếu đã miễn dịch</span>","<span class='sk'>TORCH</span> <span class='dn'>— bỏ nếu âm tính &lt; 2 năm</span>","Viêm gan B (HBsAg) – làm lại mỗi thai kỳ","HIV – làm lại mỗi thai kỳ","Đường huyết lúc đói (FPG)","Tổng phân tích nước tiểu"],
+       ex:["Đo huyết áp 2 tay, cân nặng, BMI","Khám lâm sàng toàn thân và phụ khoa","Đánh giá yếu tố nguy cơ thai kỳ"],
+       ex_d:["Hỏi tiền sử sản khoa: sinh non, tiền sản giật, mổ lấy thai","Đánh giá sẹo mổ cũ – nguy cơ nhau cài răng lược"],
+       vx:[],
+       nt:"Xét nghiệm máu nên làm khi đói (sáng sớm).",
+       nt_d:"Con dạ: một số XN có thể bỏ nếu đã có kết quả gần đây.",
+       nt_dc:null,
+       nt_mc:"Song thai MCDA: cần theo dõi tại cơ sở chuyên sâu từ sớm.",
+       nt_mm:"Song thai MCMA: chuyển đến trung tâm y học bào thai chuyên sâu ngay."
+      },
+      {w:12,rng:"11w0d – 13w6d",imp:true,sf:null,
+       nm:"Siêu âm độ mờ da gáy + Sàng lọc dị tật Q1 + Tổng kết tam cá nguyệt 1",
+       tg:[{l:"Siêu âm da gáy",c:"b"},{l:"NIPT",c:"p"},{l:"Quan trọng",c:"a"}],
+       us:["Đo độ mờ da gáy (NT – Nuchal Translucency) từ 11w0d đến 13w6d","Siêu âm hình thái học quý 1","Đánh giá xương mũi, ống tĩnh mạch (DV – Ductus Venosus)","Kiểm tra sơ bộ: não, tim, thành bụng","Đo chiều dài cổ tử cung qua ngả âm đạo nếu có tiền sử sinh non hoặc hở eo tử cung"],
+       us_tw:["Đo NT riêng cho TỪNG THAI","Đo chiều dài cổ tử cung qua ngả âm đạo – bắt buộc cho tất cả song thai từ 11–14 tuần"],
+       us_dc:["Xác nhận DCDA: dấu hiệu LAMBDA (twin peak sign) – độ chính xác >95%","Tính nguy cơ bất thường nhiễm sắc thể riêng biệt cho từng thai"],
+       us_mc:["Xác nhận MCDA: dấu hiệu T-sign – màng ngăn mỏng 1 lớp","Kiểm tra bàng quang và AFI lần đầu cho cả 2 thai"],
+       us_mm:["Xác nhận MCMA: 1 bánh nhau, KHÔNG có màng ngăn giữa 2 thai","Doppler dây rốn 2 thai – đánh giá sớm nguy cơ cuốn dây rốn"],
+       bl_s:["Xét nghiệm NIPT (phân tích ADN tự do trong máu mẹ – cfDNA, từ tuần 10) – sàng lọc bất thường nhiễm sắc thể 21 (Down), 18 (Edwards), 13 (Patau), hội chứng Turner, giới tính thai","Sàng lọc tiền sản giật sớm: yếu tố tăng trưởng nhau thai (PlGF) + huyết áp động mạch trung bình (MAP) + chỉ số xung động mạch tử cung (UtA-PI)"],
+       bl_d:["Xét nghiệm NIPT – làm lại mỗi thai kỳ","Sàng lọc tiền sản giật: yếu tố tăng trưởng nhau thai (PlGF) + huyết áp trung bình (MAP) + chỉ số xung động mạch tử cung (UtA-PI)","<span class='dn'>⚠ Con dạ: nguy cơ tiền sản giật tái phát cao hơn</span>"],
+       ex:["Đánh giá nguy cơ trisomy 21, 18, 13 (FMF/11-13 protocol)","Thảo luận kết quả với bác sĩ","Đánh giá tăng cân Q1 (kỳ vọng: 0.5–2 kg)","Tư vấn vận động an toàn, lập kế hoạch Q2"],
+       ex_d:["Đánh giá sẹo mổ trên siêu âm nếu cần"],
+       vx:["💉 Cúm (Influenza) – tiêm bất kỳ lúc nào trong thai kỳ"],
+       nt:"Mốc VÀNG sàng lọc bất thường nhiễm sắc thể. NIPT (xét nghiệm ADN tự do) > 99% độ chính xác. XÁC ĐỊNH BÁNH NHAU (chorionicity) của song thai tại mốc này là quan trọng nhất.",
+       nt_d:"",
+       nt_dc:"DCDA: dấu LAMBDA phải xác nhận 11–14 tuần. Nếu không rõ, cần siêu âm bởi chuyên gia y học bào thai.",
+       nt_mc:"MCDA: xác nhận chia sẻ bánh nhau (chorionicity). Bắt đầu theo dõi siêu âm 2 tuần/lần từ tuần 16. Nguy cơ hội chứng truyền máu song thai (TTTS) ~15–20%, hội chứng thiếu máu – đa hồng cầu song thai (TAPS) ~10–15%.",
+       nt_mm:"MCMA rất hiếm (~1% song thai). Cần chuyển đến trung tâm chuyên sâu và theo dõi cực kỳ chặt chẽ."
+      },
+      {w:16,rng:"15 – 16 tuần",imp:false,sf:null,
+       nm:"Siêu âm khảo sát sớm hình thái + Đo chiều dài cổ tử cung",
+       tg:[{l:"Siêu âm",c:"b"},{l:"Sinh non",c:"r"}],
+       us:["Khảo sát sớm hình thái thai nhi (không thay thế siêu âm hình thái 20–22 tuần):","Não: khoang trong suốt, não thất, tiểu não sơ bộ","Mặt: môi trên, mũi (sàng lọc sứt môi sớm)","Tim: 4 buồng tim sơ bộ, nhịp tim","Tứ chi: bàn tay, ngón tay, bàn chân, ngón chân","Bụng: dạ dày, thành bụng, thận sơ bộ","Nhau thai, nước ối, dây rốn sơ bộ","Đo chiều dài cổ tử cung qua ngả âm đạo (cửa sổ 16–22 tuần: thời điểm lý tưởng sàng lọc sinh non)"],
+       us_tw:["Đo chiều dài cổ tử cung qua ngả âm đạo – bắt buộc cho tất cả song thai từ tuần 14–16"],
+       us_dc:["Siêu âm tăng trưởng DCDA (mỗi 4 tuần từ tuần 16):","• Đo chu vi bụng, chiều dài xương đùi cả 2 thai","• Chỉ số nước ối mỗi buồng","• Doppler động mạch rốn sơ bộ cả 2 thai"],
+       us_mc:["Siêu âm MCDA 2 tuần/lần – tuần 16:","• Chỉ số nước ối (AFI) cả 2 buồng ối","• Bàng quang 2 thai (có/không đầy)","• MCA PSV – sàng lọc thiếu máu/đa hồng cầu (TAPS)","• Doppler động mạch rốn cả 2 thai","→ Dấu hiệu TTTS: chênh lệch chỉ số nước ối > 4cm giữa 2 buồng ối"],
+       bl_s:["Tổng phân tích nước tiểu"],bl_d:["Tổng phân tích nước tiểu"],
+       ex:["Đo huyết áp, cân nặng","Nghe tim thai bằng Doppler","Đánh giá tăng cân (~0.4 kg/tuần)"],ex_d:["Đo chiều dài cổ tử cung qua ngả âm đạo nếu có tiền sử sinh non hoặc hở eo tử cung"],vx:[],
+       nt:"",nt_d:"",
+       nt_dc:"DCDA: bắt đầu siêu âm tăng trưởng mỗi 4 tuần từ tuần 16 (ACOG/ISUOG).",
+       nt_mc:"MCDA: đây là lần sàng lọc hội chứng truyền máu song thai (TTTS) đầu tiên trong chuỗi siêu âm 2 tuần/lần.",nt_mm:null
+      },
+      {w:20,rng:"18 – 22 tuần (lý tưởng 20–22)",imp:true,sf:null,
+       nm:"Siêu âm hình thái học quý 2 (Anomaly Scan)",
+       tg:[{l:"Siêu âm",c:"b"},{l:"Quan trọng",c:"a"}],
+       us:["Não: vòng đầu, tiểu não, não thất, thể chai","Mặt: môi, hàm, mắt, mũi","Tim: 4 buồng, 2 van bán nguyệt, tần số tim","Phổi, dạ dày, thành bụng, gan, lách","Thận, bàng quang, đường tiết niệu","Tứ chi, cột sống, bàn tay, bàn chân","Nhau thai: vị trí, độ trưởng thành","Nước ối (chỉ số nước ối/túi sâu nhất), dây rốn: 2 động mạch + 1 tĩnh mạch","Đo chiều dài cổ tử cung qua ngả âm đạo – sàng lọc nguy cơ sinh non (tuần 18–22)"],
+       us_tw:["Siêu âm hình thái ĐẦY ĐỦ cho cả 2 thai (cần ~60–90 phút)","Ghi nhận Thai A và Thai B riêng biệt"],
+       us_dc:["Siêu âm tăng trưởng DCDA tuần 20: chu vi đầu, chu vi bụng, chiều dài xương đùi và cân nặng ước tính cả 2 thai","Chỉ số nước ối 2 buồng, Doppler động mạch rốn 2 thai","Chênh lệch cân nặng 2 thai (bình thường < 20%)"],
+       us_mc:["MCDA sàng lọc TTTS tuần 20: chỉ số nước ối, bàng quang, MCA PSV 2 thai","Kiểm tra màng ngăn mỏng giữa 2 thai"],
+       bl_s:["Kiểm tra kháng thể anti-D nếu Rh âm"],
+       bl_d:["Kiểm tra kháng thể anti-D nếu Rh âm","<span class='dn'>⚠ Con dạ Rh âm: xét tiêm Anti-D dự phòng</span>"],
+       ex:["Đo huyết áp, cân nặng, vòng bụng","Thảo luận kết quả với bác sĩ"],
+       ex_d:["Chú ý vị trí nhau – nhau tiền đạo / nhau cài răng lược nếu có sẹo mổ"],
+       vx:[],
+       nt:"Siêu âm QUAN TRỌNG NHẤT để phát hiện dị tật cấu trúc.",
+       nt_d:"Con dạ có sẹo mổ: đặc biệt chú ý vị trí nhau thai.",
+       nt_dc:"DCDA: kết hợp siêu âm hình thái và đánh giá tăng trưởng. Chênh lệch > 20% cần theo dõi chuyên sâu.",
+       nt_mc:"MCDA: kết hợp hình thái + sàng lọc TTTS. Cần bác sĩ có kinh nghiệm MCDA.",nt_mm:null
+      },
+      {w:22,rng:"22 – 24 tuần",imp:false,sf:null,
+       nm:"Đo chiều dài cổ tử cung – sàng lọc nguy cơ sinh non",
+       tg:[{l:"Siêu âm",c:"b"},{l:"Sinh non",c:"r"}],
+       us:["Siêu âm ngả âm đạo đo chiều dài cổ tử cung (tiêu chuẩn vàng – FIGO/ISUOG)","Chiều dài cổ tử cung ≥ 25mm: bình thường → theo dõi thường quy","Chiều dài cổ tử cung 20–24mm: giới hạn → siêu âm lại sau 2 tuần, cân nhắc progesterone âm đạo","Chiều dài cổ tử cung < 20mm: nguy cơ cao → progesterone âm đạo + tư vấn khâu vòng cổ tử cung","Chiều dài cổ tử cung < 15mm: nguy cơ rất cao → chuyển đến cơ sở chuyên sâu","Đánh giá nước ối, ngôi thai sơ bộ"],
+       us_tw:["Song thai: đo chiều dài cổ tử cung bắt buộc tại lần này","Chiều dài cổ tử cung < 25mm ở song thai → nguy cơ sinh non tăng ~6 lần, cần theo dõi chuyên sâu"],
+       us_dc:null,
+       us_mc:["MCDA sàng lọc TTTS tuần 22: chỉ số nước ối, bàng quang, MCA PSV, Doppler động mạch rốn 2 thai"],
+       bl_s:["Tổng phân tích nước tiểu"],bl_d:["Tổng phân tích nước tiểu"],
+       ex:["Đo huyết áp, cân nặng","Theo dõi dấu hiệu sinh non: co thắt, ra dịch, ra máu"],
+       ex_d:["⚠ Con dạ có tiền sử sinh non: đo chiều dài cổ tử cung bắt buộc từ tuần 14–16, can thiệp sớm hơn nếu cần"],
+       vx:[],
+       nt:"Đo chiều dài cổ tử cung qua ngả âm đạo là tiêu chuẩn vàng sàng lọc sinh non. Cổ tử cung ngắn (< 25mm) là yếu tố nguy cơ sinh non mạnh nhất.",
+       nt_d:"Con dạ có tiền sử sinh non: theo dõi chiều dài cổ tử cung từ tuần 14–16, không chờ đến tuần 22.",
+       nt_dc:null,nt_mc:"MCDA: kết hợp sàng lọc TTTS và đo chiều dài cổ tử cung tại lần này.",nt_mm:null
+      },
+      {w:24,rng:"24 – 28 tuần",imp:true,sf:null,
+       nm:"Nghiệm pháp dung nạp đường miệng (OGTT 75g)",
+       tg:[{l:"XN đặc biệt",c:"a"},{l:"Quan trọng",c:"a"}],
+       us:["Siêu âm kiểm tra định kỳ:","Cử động thai, nhịp tim thai","Nước ối (chỉ số nước ối hoặc túi sâu nhất)","Ngôi thai sơ bộ","Đo chiều dài cổ tử cung nếu trước đó có bất thường (< 25mm)"],
+       us_tw:null,
+       us_dc:["Siêu âm tăng trưởng DCDA tuần 24:","• Chu vi đầu, chu vi bụng, chiều dài xương đùi và cân nặng ước tính cả 2 thai","• Chỉ số nước ối, Doppler động mạch rốn 2 thai","• Chênh lệch cân nặng 2 thai (bất thường nếu > 20%)"],
+       us_mc:["MCDA sàng lọc TTTS tuần 24: chỉ số nước ối, bàng quang, MCA PSV, Doppler động mạch rốn"],
+       bl_s:["OGTT 75g – nhịn đói ≥ 8 giờ (WHO 2013 / BYT VN):","• T0 lúc đói: bình thường < 5.1 mmol/L","• T60 sau 1h: bình thường < 10.0 mmol/L","• T120 sau 2h: bình thường < 8.5 mmol/L","→ Vượt ≥ 1 ngưỡng = Chẩn đoán ĐTĐ thai kỳ","Công thức máu, tổng phân tích nước tiểu"],
+       bl_d:["OGTT 75g – bắt buộc làm lại mỗi thai kỳ","<span class='dn'>⚠ Con dạ có tiền sử ĐTĐ: tầm soát sớm tuần 13</span>","Công thức máu, tổng phân tích nước tiểu"],
+       ex:["Đo huyết áp, cân nặng, nghe tim thai"],ex_d:[],
+       vx:["💉 Tdap (Bạch hầu – Ho gà – Uốn ván) – tốt nhất tuần 27–28"],
+       nt:"ĐTĐ thai kỳ: ~10–15% thai phụ VN. Song thai có nguy cơ cao hơn đơn thai.",
+       nt_d:"",
+       nt_dc:"DCDA: kết hợp OGTT với siêu âm tăng trưởng. Chênh lệch > 20% cần theo dõi chuyên sâu.",
+       nt_mc:"MCDA: kết hợp sàng lọc TTTS tại tuần này.",nt_mm:null
+      },
+      {w:28,rng:"26 – 28 tuần",imp:false,sf:null,
+       nm:"Bắt đầu tam cá nguyệt 3",
+       tg:[{l:"XN máu",c:"p"},{l:"Thăm khám",c:""}],
+       us:["Đo chiều dài cổ tử cung nếu trước đó ngắn (< 25mm) – theo dõi đáp ứng điều trị progesterone"],
+       us_tw:["Siêu âm tăng trưởng cả 2 thai (bắt buộc từ Q3)","Đo chiều dài cổ tử cung nếu trước đó có bất thường"],
+       us_dc:["Siêu âm tăng trưởng DCDA tuần 28:","• Chu vi đầu, chu vi bụng, chiều dài xương đùi và cân nặng ước tính cả 2 thai","• Chỉ số nước ối, Doppler động mạch rốn 2 thai","• Chênh lệch cân nặng 2 thai (bất thường nếu > 20%)"],
+       us_mc:["MCDA sàng lọc TTTS tuần 28: chỉ số nước ối, bàng quang, MCA PSV, Doppler động mạch rốn"],
+       bl_s:["Công thức máu – kiểm tra thiếu máu","Tổng phân tích nước tiểu","Anti-D nếu Rh âm → xét tiêm Anti-D"],
+       bl_d:["Công thức máu – kiểm tra thiếu máu","Tổng phân tích nước tiểu","Anti-D immunoglobulin nếu Rh âm (bắt buộc)"],
+       ex:["Đo huyết áp – theo dõi sát tiền sản giật","Đo cân nặng, vòng bụng","Đếm cử động thai (≥ 10 cử động / 2 giờ)"],
+       ex_d:["Đánh giá sẹo mổ cũ","Thảo luận phương án sinh: sinh ngả âm đạo sau mổ cũ (VBAC) hay mổ lại"],
+       vx:["💉 Tdap – nếu chưa tiêm ở Q2","💉 COVID-19, RSV Maternal Vaccine – tuần 32–36"],
+       nt:"Từ tuần 28, đếm cử động thai hàng ngày. Thai ít động → báo bác sĩ ngay.",
+       nt_d:"Con dạ tiền sử mổ: thảo luận sớm về sinh ngả âm đạo sau mổ cũ (VBAC).",
+       nt_dc:"DCDA: tuần 28 = siêu âm tăng trưởng định kỳ thứ 3 (sau tuần 20, 24).",
+       nt_mc:"MCDA: tại tuần 28, tăng cường đánh giá. Cân nhắc theo dõi tim thai bằng máy CTG nếu có bất thường.",
+       nt_mm:"MCMA: nhiều trung tâm khuyến nghị nhập viện từ tuần 26–28 để theo dõi liên tục."
+      },
+      {w:32,rng:"30 – 32 tuần",imp:true,sf:null,
+       nm:"Siêu âm hình thái Q3 + Doppler mạch máu",
+       tg:[{l:"Siêu âm",c:"b"},{l:"Doppler",c:"p"},{l:"Quan trọng",c:"a"}],
+       us:["Đo chu vi đầu, chu vi bụng, chiều dài xương đùi → cân nặng ước tính (công thức Hadlock)","Đánh giá tăng trưởng theo chuẩn INTERGROWTH-21st","Nước ối: chỉ số nước ối (AFI) hoặc túi sâu nhất (SDP)","Vị trí và độ trưởng thành nhau thai","Doppler động mạch rốn: chỉ số trở kháng, chỉ số xung","Doppler động mạch não giữa: vận tốc đỉnh tâm thu, tỉ lệ não – rốn (CPR)","Doppler ống tĩnh mạch nếu có chỉ định"],
+       us_tw:["Đánh giá cân nặng ước tính, chỉ số nước ối, Doppler riêng từng thai"],
+       us_dc:["Chênh lệch cân nặng 2 thai – bất thường nếu > 20%","Xác nhận ngôi thai A và B – lập kế hoạch sinh tại 37–38 tuần"],
+       us_mc:["MCDA tuần 32: sàng lọc TTTS + TAPS (MCA PSV) + đánh giá tăng trưởng","Chuẩn bị kế hoạch sinh tại 36 tuần"],
+       bl_s:["Tổng phân tích nước tiểu"],bl_d:["Tổng phân tích nước tiểu"],
+       ex:["Đánh giá ngôi thai (từng thai)","Lập kế hoạch sinh"],
+       ex_d:["Đo độ dày đoạn dưới tử cung","Đánh giá nhau cài răng lược"],
+       vx:["💉 RSV Maternal Vaccine – tiêm tuần 32–36"],
+       nt:"Doppler bất thường (mất hoặc đảo chiều dòng chảy cuối tâm trương) = dấu hiệu thiếu oxy nhau thai nghiêm trọng → cần nhập viện theo dõi.",
+       nt_d:"Con dạ sẹo mổ: < 2mm đoạn dưới tử cung → nguy cơ nứt sẹo.",
+       nt_dc:"DCDA: chuẩn bị kế hoạch sinh tại 37–38 tuần. Đánh giá ngôi 2 thai.",
+       nt_mc:"MCDA: chuẩn bị sinh tại 36 tuần. Ngôi Thai A quyết định hình thức sinh.",
+       nt_mm:"MCMA: thường đã nhập viện. Theo dõi CTG liên tục."
+      },
+      {w:36,rng:"34 – 36 tuần",imp:true,sf:null,
+       nm:"Xét nghiệm vi khuẩn GBS (liên cầu nhóm B) + Siêu âm ngôi thai + Kế hoạch sinh",
+       tg:[{l:"GBS – Liên cầu nhóm B",c:"a"},{l:"Siêu âm",c:"b"},{l:"Quan trọng",c:"a"}],
+       us:["Xác nhận ngôi thai: ngôi mông → cân nhắc xoay thai ngoài hoặc mổ chủ động","Cân nặng thai ước tính (EFW)","Kiểm tra vị trí nhau, nước ối"],
+       us_tw:["Xác nhận ngôi Thai A (sinh trước) và Thai B"],
+       us_dc:["DCDA: đánh giá ngôi 2 thai và chênh lệch cân nặng ước tính lần cuối","Kế hoạch sinh 37–38 tuần"],
+       us_mc:["MCDA: siêu âm TTTS + tăng trưởng lần cuối trước sinh 36 tuần"],
+       bl_s:["Tổng phân tích nước tiểu","Tổng phân tích máu – kiểm tra thiếu máu"],
+       bl_d:["Tổng phân tích nước tiểu","<span class='dn'>Con dạ sẹo mổ: đo độ dày đoạn dưới tử cung → quyết định sinh ngả âm đạo (VBAC)</span>"],
+       ex:["Lấy mẫu xét nghiệm vi khuẩn GBS (liên cầu nhóm B – Group B Streptococcus): dịch âm đạo + trực tràng bằng tăm bông","GBS dương tính → kháng sinh truyền tĩnh mạch khi chuyển dạ để bảo vệ trẻ sơ sinh","Đánh giá điểm độ mở cổ tử cung (điểm Bishop), thảo luận kế hoạch sinh","Chuẩn bị túi đi sinh"],
+       ex_d:["Xác nhận lần cuối: sinh ngả âm đạo sau mổ cũ (VBAC) hay mổ lấy thai chủ động"],
+       vx:[],
+       nt:"Vi khuẩn liên cầu nhóm B (GBS) gặp ~10–15% phụ nữ mang thai. Không nguy hiểm cho mẹ nhưng có thể gây nhiễm trùng nặng cho trẻ sơ sinh nếu không điều trị dự phòng.",
+       nt_d:"Con dạ sinh ngả âm đạo sau mổ cũ (VBAC): tư vấn rủi ro nứt tử cung.",
+       nt_dc:"DCDA: kế hoạch sinh tại 37+0 – 38+0 tuần (ACOG/NICE NG137). Không chờ đến 40 tuần.",
+       nt_mc:"MCDA: kế hoạch sinh tại 36+0 tuần (RCOG Green-top 51, NICE NG137). Mổ chủ động hoặc sinh cảm ứng tùy ngôi thai.",
+       nt_mm:"MCMA: thường sinh tại 32–34 tuần bằng mổ lấy thai. Tham khảo trực tiếp bác sĩ chuyên sâu."
+      },
+      {w:39,rng:"37 – 40 tuần (khám mỗi tuần)",imp:true,sf:['don','dcda'],
+       nm:"Theo dõi cuối thai kỳ – sẵn sàng sinh",
+       tg:[{l:"Siêu âm",c:"b"},{l:"Theo dõi tim thai",c:"p"}],
+       us:["Siêu âm túi ối sâu nhất (SDP), cân nặng ước tính (EFW), ngôi thai","Đánh giá sinh vật lý (BPP) nếu cần","Doppler động mạch rốn"],
+       us_tw:["Đánh giá nước ối và ngôi thai từng thai riêng biệt"],
+       us_dc:null,us_mc:null,
+       bl_s:["Tổng phân tích máu + đông máu (chuẩn bị sinh)","Tổng phân tích nước tiểu"],
+       bl_d:["Tổng phân tích máu + đông máu","Tổng phân tích nước tiểu"],
+       ex:["Theo dõi tim thai và cơn gò bằng máy CTG (Cardiotocography) – non-stress test","Đánh giá mức độ mở cổ tử cung (điểm Bishop)","Theo dõi huyết áp – cảnh giác tiền sản giật muộn","Quyết định sinh ngả âm đạo hay mổ lấy thai"],
+       ex_d:["Con dạ mổ cũ không sinh ngả âm đạo (VBAC): thường mổ chủ động từ 39 tuần 0 ngày đến 39 tuần 6 ngày"],
+       vx:[],
+       nt:"Thai > 40 tuần chưa chuyển dạ → thảo luận kích sinh để tránh thai già tháng.",
+       nt_d:"",
+       nt_dc:"DCDA: nên sinh tại 37+0–38+0 tuần. Đến 38 tuần chưa chuyển dạ → kích sinh hoặc mổ chủ động.",
+       nt_mc:null,nt_mm:null
+      }
+    ];
+    
+    // MCDA/MCMA extra fortnightly milestones (W18, W26, W30, W34)
+    var X=[
+      {w:18,rng:"18 tuần",imp:false,xtra:true,
+       nm:"Siêu âm theo dõi 2 tuần/lần – tuần 18",
+       tg:[{l:"Sàng lọc TTTS",c:"v"}],
+       us:["Chỉ số nước ối (AFI) cả 2 buồng ối","Bàng quang 2 thai (có/không đầy)","MCA PSV – sàng lọc thiếu máu/đa hồng cầu (TAPS)","Đo sơ bộ chu vi bụng, chiều dài xương đùi cả 2 thai","Doppler động mạch rốn cả 2 thai","Kiểm tra màng ngăn mỏng","Đo chiều dài cổ tử cung qua ngả âm đạo"],
+       bl_s:[],bl_d:[],
+       ex:["Đánh giá dấu hiệu hội chứng truyền máu song thai (TTTS): chênh lệch chỉ số nước ối > 4cm giữa 2 buồng ối","Đo huyết áp, cân nặng"],ex_d:[],vx:[],
+       nt:"MCDA: theo dõi siêu âm 2 tuần/lần từ tuần 16–36. Phát hiện sớm hội chứng truyền máu song thai (TTTS) là yếu tố then chốt.",
+       nt_mm:"MCMA tuần 18: theo dõi dây rốn bằng Doppler màu – nguy cơ cuốn dây rốn."
+      },
+      {w:26,rng:"26 tuần",imp:false,xtra:true,
+       nm:"Siêu âm theo dõi 2 tuần/lần – tuần 26",
+       tg:[{l:"Sàng lọc TTTS",c:"v"}],
+       us:["Chỉ số nước ối (AFI) cả 2 buồng ối","Bàng quang 2 thai","MCA PSV – sàng lọc thiếu máu/đa hồng cầu (TAPS)","Tăng trưởng 2 thai (chu vi bụng, chiều dài xương đùi)","Doppler động mạch rốn cả 2 thai","Đo chiều dài cổ tử cung nếu trước đó có bất thường"],
+       bl_s:[],bl_d:[],
+       ex:["Phân độ TTTS nếu nghi ngờ theo thang Quintero (mức I–IV)","Đo huyết áp, cân nặng, cử động thai"],ex_d:[],vx:[],
+       nt:"Nếu buồng ối lớn ≥ 8cm (thừa nước ối) và buồng kia ≤ 2cm (thiếu nước ối): TTTS mức I → tư vấn can thiệp chuyên sâu.",
+       nt_mm:"MCMA: cân nhắc nhập viện từ tuần 26–28 để theo dõi CTG liên tục."
+      },
+      {w:30,rng:"30 tuần",imp:false,xtra:true,
+       nm:"Siêu âm theo dõi 2 tuần/lần – tuần 30",
+       tg:[{l:"Sàng lọc TTTS",c:"v"},{l:"TAPS",c:"p"}],
+       us:["Chỉ số nước ối (AFI) cả 2 buồng ối","Bàng quang 2 thai","MCA PSV – sàng lọc TAPS: > 1.5 MoM (thiếu máu) hoặc < 0.8 MoM (đa hồng cầu)","Tăng trưởng 2 thai – chênh lệch chu vi bụng/cân nặng ước tính","Doppler động mạch rốn và ống tĩnh mạch nếu bất thường","Đo chiều dài cổ tử cung nếu trước đó có bất thường"],
+       bl_s:[],bl_d:[],
+       ex:["Đánh giá hội chứng truyền máu song thai (TTTS) và hội chứng thiếu máu – đa hồng cầu (TAPS)","Theo dõi tim thai bằng máy CTG (Cardiotocography) nếu có bất thường Doppler","Đo huyết áp, cân nặng"],ex_d:[],vx:[],
+       nt:"Hội chứng TAPS (thiếu máu – đa hồng cầu song thai): vận tốc đỉnh tâm thu động mạch não giữa (MCA PSV) > 1.5 lần trung vị = thai thiếu máu; < 0.8 lần trung vị = thai đa hồng cầu.",
+       nt_mm:"MCMA: thường đã nhập viện. Theo dõi tim thai bằng máy CTG thường xuyên."
+      },
+      {w:34,rng:"34 tuần",imp:true,xtra:true,
+       nm:"Siêu âm cuối MCDA + Chuẩn bị kế hoạch sinh 36 tuần",
+       tg:[{l:"Sàng lọc TTTS",c:"v"},{l:"Kế hoạch sinh",c:"a"}],
+       us:["Sàng lọc TTTS lần cuối trước sinh","Chỉ số nước ối, bàng quang, MCA PSV 2 thai","Cân nặng ước tính cả 2 thai – chênh lệch cân nặng","Ngôi Thai A và B – quyết định hình thức sinh","Doppler động mạch rốn đầy đủ"],
+       bl_s:["Tổng phân tích máu + đông máu (chuẩn bị sinh)","Tổng phân tích nước tiểu"],
+       bl_d:["Tổng phân tích máu + đông máu","Tổng phân tích nước tiểu"],
+       ex:["Thảo luận kế hoạch sinh chi tiết: sinh cảm ứng hay mổ chủ động","Chuẩn bị tâm lý và túi đi sinh","Theo dõi tim thai bằng máy CTG cho cả 2 thai"],ex_d:[],vx:[],
+       nt:"MCDA: kế hoạch sinh tại 36+0 tuần (RCOG/NICE). Ngôi Thai A quyết định hình thức sinh.",
+       nt_mm:"MCMA: thường sinh tại 32–34 tuần bằng mổ lấy thai. Tham khảo trực tiếp bác sĩ chuyên sâu."
+      }
+    ];
+    
+    // ── STATE ─────────────────────────────────────────────────────────────
+    var par='so', twin='don', cal=[];
+    
+    window.lkPar=function(p){par=p;document.getElementById('lkBso').classList.toggle('on',p==='so');document.getElementById('lkBda').classList.toggle('on',p==='da');if(document.getElementById('lkGB').style.display!=='none')lkGen();};
+    window.lkTwin=function(t){twin=t;['don','dcda','mcda','mcma'].forEach(function(x){var el=document.getElementById('lkT'+x);el.className='lk-twbtn '+x+(t===x?' on':'');});document.getElementById('lkWarn').style.display=(t==='mcma'?'block':'none');if(document.getElementById('lkGB').style.display!=='none')lkGen();};
+    
+    // ── UTILS ─────────────────────────────────────────────────────────────
+    function pd(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+    function fd(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
+    function ad(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
+    function dif(a,b){return Math.round((a-b)/86400000);}
+    function mdt(edd,w){return ad(edd,(w-40)*7);}
+    function p2(n){return String(n).padStart(2,'0');}
+    function fds(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());}
+    function escICS(s){return (s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+    var PR_ICS='\\n\\n─────────────────────\\n📱 BSCKI: Nguyễn Trọng Hùng';
+    function mkICS(evts){
+      var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BSCKI Nguyen Trong Hung//Lich Kham Thai//VI','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Lịch Khám Thai – BSCKI: Nguyễn Trọng Hùng','X-WR-TIMEZONE:Asia/Ho_Chi_Minh'];
+      evts.forEach(function(e,i){
+        var nd=new Date(e.dt);nd.setDate(nd.getDate()+1);
+        s=s.concat(['BEGIN:VEVENT','UID:'+fds(e.dt)+'-'+i+'-bscki-nguyentronghung@lichkhamthai.local',
+          'DTSTART;VALUE=DATE:'+fds(e.dt),'DTEND;VALUE=DATE:'+fds(nd),
+          'SUMMARY:'+escICS(e.ti),'DESCRIPTION:'+escICS(e.dc)+PR_ICS,
+          'LOCATION:Phòng khám BSCKI: Nguyễn Trọng Hùng','END:VEVENT']);
+      });
+      s.push('END:VCALENDAR');
+      return s.join('\r\n');
+    }
+    function dlICS(evts,fn){
+      var u=URL.createObjectURL(new Blob(['\ufeff'+mkICS(evts)],{type:'text/calendar;charset=utf-8'}));
+      var a=document.createElement('a');a.href=u;a.download=fn||'lich-kham-thai.ics';
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);
+    }
+    function mkbx(ic,ti,it,da){if(!it||!it.length)return '';return '<div class="ms-bx'+(da?' da':'')+'"><div class="ms-bt">'+ic+' '+ti+'</div><ul class="ms-bl">'+it.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>';}
+    
+    // ── GENERATE ──────────────────────────────────────────────────────────
+    window.lkGen=function(){
+      var ev=document.getElementById('lkEdd').value;
+      if(!ev){alert('Vui lòng nhập ngày dự sinh!');return;}
+      var edd=pd(ev);
+      var tv=document.getElementById('lkTdy').value;
+      var td=tv?pd(tv):new Date();td.setHours(0,0,0,0);
+      var da=(par==='da'), isTwin=(twin!=='don'), isDC=(twin==='dcda'), isMC=(twin==='mcda'||twin==='mcma'), isMM=(twin==='mcma');
+      cal=[];
+    
+      // build active schedule
+      var sched=B.filter(function(m){return !m.sf||m.sf.indexOf(twin)>=0;});
+      if(isMC){sched=sched.concat(X);sched.sort(function(a,b){return a.w-b.w;});}
+    
+      var nV=sched.length,nU=0,nVx=0;
+      sched.forEach(function(m){if((m.us&&m.us.length)||(isTwin&&m.us_tw&&m.us_tw.length)||(isDC&&m.us_dc&&m.us_dc.length)||(isMC&&m.us_mc&&m.us_mc.length))nU++;nVx+=(m.vx&&m.vx.length||0);});
+    
+      // Tuổi thai hiện tại (tính từ ngày dự sinh)
+      var daysGA=280-dif(edd,td);
+      var gaW=Math.floor(daysGA/7),gaD=daysGA%7;
+      var gaStr=daysGA<=0?'Đã qua ngày dự sinh':(gaW+' tuần '+gaD+' ngày');
+    
+      // Số lần khám còn lại (từ hôm nay trở đi)
+      var nR=sched.filter(function(m){return dif(mdt(edd,m.w),td)>=0;}).length;
+    
+      var tnl=twin==='don'?'🤰 Thai đơn':twin==='dcda'?'👥 DCDA':twin==='mcda'?'👥 MCDA':'⚠️ MCMA';
+      var html='<div class="lk-sum">'
+        +'<div class="ls-i"><div class="ls-n" style="font-size:1rem">'+gaStr+'</div><div class="ls-l">Thai hiện tại</div></div>'
+        +'<div class="ls-i"><div class="ls-n">'+nR+'</div><div class="ls-l">Còn lần khám</div></div>'
+        +'<div class="ls-i"><div class="ls-n">'+nU+'</div><div class="ls-l">Siêu âm</div></div>'
+        +'<div class="ls-i"><div class="ls-n">'+nVx+'</div><div class="ls-l">Vaccine</div></div>'
+        +'<div class="ls-i"><div class="ls-n pk">'+fd(edd)+'</div><div class="ls-l">Ngày dự sinh</div></div>'
+        +'<div class="ls-i"><div class="ls-n" style="font-size:.8rem">'+tnl+'</div><div class="ls-l">Loại thai</div></div>'
+        +'<div class="ls-i"><div class="ls-n" style="font-size:.8rem">'+(da?'🤱 Con dạ':'👶 Con so')+'</div><div class="ls-l">Lần mang thai</div></div>'
+        +'</div>';
+    
+      var curT=0;
+      var ti=[{},{e:'🌱',l:'Tam Cá Nguyệt 1',s:'Tuần 1–13'},{e:'🌷',l:'Tam Cá Nguyệt 2',s:'Tuần 14–27'},{e:'🌸',l:'Tam Cá Nguyệt 3',s:'Tuần 28–40'}];
+      function getTri(w){return w<=13?1:w<=27?2:3;}
+    
+      sched.forEach(function(m){
+        var t3=getTri(m.w);
+        if(t3!==curT){curT=t3;html+='<div class="lk-sec">'+ti[curT].e+' '+ti[curT].l+' <span>('+ti[curT].s+')</span></div>';}
+    
+        var dt=mdt(edd,m.w);
+        var d=dif(dt,td);
+        var cls=m.imp?'imp':'';
+        if(m.xtra)cls+=(cls?' ':'')+('xtra '+(isMM?'mcma':'mcda'));
+        var st='';
+        if(d<-7){cls+=' past';st='<span class="ms-st past">✓ Đã qua</span>';}
+        else if(d<0){cls+=' past';st='<span class="ms-st past">✓ Tuần trước</span>';}
+        else if(d===0){cls+=' now';st='<span class="ms-st now">● Hôm nay</span>';}
+        else if(d<=14){cls+=' soon';st='<span class="ms-st soon">Còn '+d+' ngày</span>';}
+    
+        // build US content
+        var us=(m.us||[]).slice();
+        if(isTwin&&m.us_tw)us=us.concat(m.us_tw);
+        if(isDC&&m.us_dc)us=us.concat(m.us_dc);
+        if(isMC&&m.us_mc)us=us.concat(m.us_mc);
+        if(isMM&&m.us_mm)us=us.concat(m.us_mm);
+    
+        // build blood
+        var bl=da?m.bl_d:m.bl_s;
+    
+        // build exam
+        var ex=(m.ex||[]).slice();
+        if(da&&m.ex_d)ex=ex.concat(m.ex_d);
+    
+        // build note (priority: mm > mc > dc > da > base)
+        var nts=[];
+        if(m.nt)nts.push(m.nt);
+        if(da&&m.nt_d)nts.push(m.nt_d);
+        if(isDC&&m.nt_dc)nts.push(m.nt_dc);
+        if((twin==='mcda')&&m.nt_mc)nts.push(m.nt_mc);
+        if(isMM){if(m.nt_mc)nts.push(m.nt_mc);if(m.nt_mm)nts.push(m.nt_mm);}
+        var noteStr=nts.join(' ');
+    
+        // tags
+        var tgs=m.tg.slice();
+        if(isTwin)tgs.push(twin==='dcda'?{l:'DCDA',c:'b'}:twin==='mcda'?{l:'MCDA',c:'v'}:{l:'MCMA',c:'r'});
+        if(da)tgs.push({l:'Con dạ',c:'a'});
+        var tgH=tgs.map(function(g){return '<span class="ms-tag'+(g.c?' '+g.c:'')+'">'+g.l+'</span>';}).join('');
+        if(m.vx&&m.vx.length)tgH+='<span class="ms-tag g">💉 Vaccine</span>';
+    
+        var desc=[m.nt,m.nt_dc||m.nt_mc,us&&us.join('\n'),bl&&bl.join('\n'),m.vx&&m.vx.join('\n')].filter(Boolean).join('\n\n');
+        var ci=cal.length;
+        cal.push({ti:'🩺 Khám thai tuần '+m.w+': '+m.nm,dt:dt,dc:desc});
+    
+        html+='<div class="lk-ms '+cls+'">'
+          +'<div class="ms-hd">'
+            +'<div class="ms-wk">Tuần '+m.w+' <span class="ms-rng">('+m.rng+')</span> '+st+'</div>'
+            +'<span class="ms-dt">'+fd(dt)+'</span>'
+          +'</div>'
+          +'<div class="ms-nm">'+(m.imp?'★ ':'')+m.nm+'</div>'
+          +'<div class="ms-tg">'+tgH+'</div>'
+          +'<div class="ms-gr">'
+            +mkbx('🔊','Siêu âm',us)
+            +mkbx('🩸','Xét nghiệm',bl)
+            +mkbx('🏥','Thăm khám',ex)
+            +mkbx('💉','Vaccine',m.vx)
+          +'</div>'
+          +(noteStr?'<div class="ms-nt'+(m.imp?' imp':'')+'">'+noteStr+'</div>':'')
+          +'<button class="ms-gc" onclick="lkSCal('+ci+')">'
+            +'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+            +' Thêm vào lịch'
+          +'</button>'
+        +'</div>';
+      });
+    
+      document.getElementById('lkRes').innerHTML=html;
+      document.getElementById('lkGB').style.display='flex';
+    };
+    
+    window.lkAllGcal=function(){
+      if(!cal.length){alert('Tạo lịch trước!');return;}
+      dlICS(cal,'Lich-Kham-Thai-BSCKI-Nguyen-Trong-Hung.ics');
+    };
+    window.lkSCal=function(i){
+      if(!cal[i])return;
+      dlICS([cal[i]],'kham-thai-tuan-'+( cal[i].ti.match(/\d+/)||[''] )[0]+'.ics');
+    };
+    
+    (function(){var n=new Date();document.getElementById('lkTdy').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');})();
+    })();
+    </script>
+    <style>
+        #lckt{all:initial;display:block;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;color:#1f2937;--c-primary:#f16891;--c-primary-dark:#d94f79;--c-primary-soft:#fde8ef;--c-primary-border:#f8bfd0}
+        #lckt *,#lckt *::before,#lckt *::after{box-sizing:border-box}
+        #lckt .lk-wrap{max-width:700px;margin:0 auto;padding:0 4px 60px}
+        #lckt .lk-head{text-align:center;padding:20px 0 16px;border-bottom:2px solid #f3f4f6;margin-bottom:20px}
+        #lckt .lk-head h2{font-size:1.3rem;font-weight:800;color:var(--c-primary);margin:0 0 4px}
+        #lckt .lk-head p{font-size:.83rem;color:#9ca3af;margin:0}
+        #lckt .lk-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;margin-bottom:14px}
+        #lckt .lk-label{font-size:.78rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+        /* parity toggle */
+        #lckt .lk-toggle{display:flex;gap:8px;margin-bottom:12px}
+        #lckt .lk-tbtn{flex:1;padding:8px 6px;border:1.5px solid #e5e7eb;border-radius:8px;background:#fff;font-size:.86rem;font-weight:700;cursor:pointer;color:#9ca3af;text-align:center;font-family:inherit;transition:all .15s}
+        #lckt .lk-tbtn.on{border-color:var(--c-primary);background:var(--c-primary-soft);color:var(--c-primary)}
+        /* twin type toggle 2x2 */
+        #lckt .lk-twin{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+        #lckt .lk-twbtn{padding:9px 8px;border:1.5px solid #e5e7eb;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;text-align:left;transition:all .15s}
+        #lckt .tw-n{font-size:.84rem;font-weight:700;color:#9ca3af;display:block}
+        #lckt .tw-d{font-size:.7rem;color:#d1d5db;display:block;margin-top:1px}
+        #lckt .lk-twbtn.on{border-color:var(--c-primary);background:var(--c-primary-soft)}
+        #lckt .lk-twbtn.on .tw-n{color:var(--c-primary)}
+        #lckt .lk-twbtn.on .tw-d{color:#6b7280;opacity:1}
+        /* fields */
+        #lckt .lk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+        #lckt .lk-field{flex:1 1 155px}
+        #lckt .lk-field label{display:block;font-size:.79rem;font-weight:600;color:#6b7280;margin-bottom:4px}
+        #lckt .lk-field input{width:100%;padding:9px 11px;border:1px solid #e5e7eb;border-radius:8px;font-size:.92rem;color:#1f2937;outline:none;background:#fafafa;font-family:inherit}
+        #lckt .lk-field input:focus{border-color:var(--c-primary);background:#fff}
+        #lckt .lk-btn{flex:0 0 auto;padding:10px 20px;background:var(--c-primary);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+        #lckt .lk-btn:hover{background:var(--c-primary-dark)}
+        /* MCMA warning */
+        #lckt .lk-warn{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:13px 15px;margin-bottom:14px}
+        #lckt .lk-warn-t{font-size:.88rem;font-weight:800;color:#dc2626;margin-bottom:5px}
+        #lckt .lk-warn-b{font-size:.8rem;color:#7f1d1d;line-height:1.6}
+        /* gcal bar */
+        #lckt .lk-gcalbar{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+        #lckt .lk-gcal-all{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;background:var(--c-primary);border:none;color:#fff;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;width:100%}
+        #lckt .lk-gcal-all:hover{background:var(--c-primary-dark)}
+        #lckt .lk-gcal-hint{font-size:.72rem;color:#9ca3af;text-align:center;line-height:1.4}
+        /* summary */
+        #lckt .lk-sum{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;border-top:2.5px solid var(--c-primary)}
+        #lckt .ls-i{flex:1 1 70px;text-align:center}
+        #lckt .ls-n{font-size:1.35rem;font-weight:800;color:var(--c-primary)}
+        #lckt .ls-n.pk{color:var(--c-primary);font-size:.95rem}
+        #lckt .ls-l{font-size:.65rem;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:1px}
+        /* section label */
+        #lckt .lk-sec{font-size:.75rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;padding:5px 0;border-bottom:1px solid #e5e7eb;margin:18px 0 4px;display:flex;align-items:center;gap:6px}
+        #lckt .lk-sec span{color:#9ca3af;font-weight:400;text-transform:none;letter-spacing:0}
+        /* milestone card */
+        #lckt .lk-ms{background:#fff;border:1px solid #e5e7eb;border-left:3px solid #d1d5db;border-radius:0 9px 9px 0;padding:12px 14px 10px;margin:5px 0}
+        #lckt .lk-ms.imp{border-left-color:var(--c-primary)}
+        #lckt .lk-ms.past{opacity:.38}
+        #lckt .lk-ms.soon{background:#fafafa;border-left-color:#f59e0b}
+        #lckt .lk-ms.now{background:#f6faf6;border-left-color:#16a34a;box-shadow:0 0 0 1px #d1fae5}
+        #lckt .lk-ms.xtra{border-style:dashed;background:#fafafa}
+        #lckt .lk-ms.xtra.mcda{border-left-color:#6b7280;border-left-style:solid}
+        #lckt .lk-ms.xtra.mcma{border-left-color:#6b7280;border-left-style:solid}
+        /* card head */
+        #lckt .ms-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+        #lckt .ms-wk{font-size:.93rem;font-weight:800;color:var(--c-primary);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        #lckt .ms-rng{font-size:.76rem;color:#9ca3af;font-weight:400}
+        #lckt .ms-st{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+        #lckt .ms-st.now{background:#dcfce7;color:#15803d}
+        #lckt .ms-st.soon{background:#fef3c7;color:#b45309}
+        #lckt .ms-st.past{background:#f3f4f6;color:#9ca3af}
+        #lckt .ms-dt{font-size:.77rem;color:#9ca3af;font-weight:600;white-space:nowrap}
+        #lckt .ms-nm{font-size:.91rem;font-weight:700;color:#1f2937;margin-bottom:7px}
+        /* tags */
+        #lckt .ms-tg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+        #lckt .ms-tag{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:20px;background:#f3f4f6;color:#6b7280}
+        #lckt .ms-tag.b,#lckt .ms-tag.p,#lckt .ms-tag.v,#lckt .ms-tag.r,#lckt .ms-tag.g,#lckt .ms-tag.a{background:#f3f4f6;color:#6b7280}
+        /* detail grid */
+        #lckt .ms-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-top:6px}
+        #lckt .ms-bx{background:#f9fafb;border-radius:7px;padding:8px 10px}
+        #lckt .ms-bx.da{background:#fffbeb;border:1px dashed #fcd34d}
+        #lckt .ms-bt{font-size:.66rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+        #lckt .ms-bl{font-size:.78rem;color:#374151;line-height:1.6;padding-left:12px;margin:0}
+        #lckt .ms-bl li{margin-bottom:1px}
+        #lckt .ms-bl .sk{color:#d1d5db;text-decoration:line-through;font-style:italic}
+        #lckt .ms-bl .dn{color:#b45309;font-weight:600;font-size:.71rem}
+        #lckt .ms-nt{margin-top:7px;font-size:.78rem;color:#6b7280;background:#f9fafb;border-left:2.5px solid #d1d5db;padding:5px 10px;border-radius:0 6px 6px 0}
+        #lckt .ms-nt.imp{border-left-color:var(--c-primary);color:#374151;background:#f9fafb}
+        #lckt .ms-gc{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.74rem;font-weight:700;color:var(--c-primary);background:#fff;border:1.5px solid var(--c-primary-border);padding:6px 12px;border-radius:20px;text-decoration:none;cursor:pointer;min-height:36px}
+        #lckt .ms-gc:hover{background:var(--c-primary-soft)}
+        /* empty */
+        #lckt .lk-emp{text-align:center;padding:50px 20px}
+        #lckt .lk-emp h3{font-size:1rem;font-weight:700;color:var(--c-primary);margin-bottom:6px}
+        #lckt .lk-emp p{font-size:.85rem;color:#9ca3af;line-height:1.6;margin:0}
+        /* references */
+        #lckt .lk-ref{margin-top:28px;padding:13px 15px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px}
+        #lckt .lk-ref-t{font-size:.75rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.4px;margin-bottom:7px}
+        #lckt .lk-ref ol{padding-left:15px;margin:0}
+        #lckt .lk-ref li{font-size:.74rem;color:#9ca3af;line-height:1.5;margin-bottom:3px}
+        #lckt .lk-disc{font-size:.74rem;color:#9ca3af;font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb;line-height:1.5}
+        @media(max-width:768px){
+          #lckt .lk-wrap{padding:0 2px 42px}
+          #lckt .lk-head{padding:16px 0 12px;margin-bottom:14px}
+          #lckt .lk-head h2{font-size:1.15rem}
+          #lckt .lk-card{padding:14px 12px;border-radius:9px}
+          #lckt .lk-row{flex-direction:column;align-items:stretch;gap:8px}
+          #lckt .lk-field{flex:none;width:100%}
+          #lckt .lk-field input{min-height:42px}
+          #lckt .lk-btn{width:100%;text-align:center;min-height:44px;padding:11px 14px}
+          #lckt .lk-tbtn,#lckt .lk-twbtn{min-height:44px}
+          #lckt .lk-sum{padding:10px 10px;gap:6px}
+          #lckt .ls-i{flex:1 1 31%}
+          #lckt .ls-n{font-size:1.18rem}
+          #lckt .ls-l{font-size:.62rem}
+          #lckt .lk-ms{padding:11px 11px 9px}
+          #lckt .ms-gr{grid-template-columns:1fr;gap:7px}
+          #lckt .ms-bl{font-size:.76rem}
+          #lckt .lk-gcal-all{font-size:.9rem;padding:11px 12px}
+          #lckt .ms-gc{width:100%;justify-content:center;padding:8px 12px;font-size:.78rem}
+          #lckt .lk-ref{padding:11px 12px}
+        }
+        @media(max-width:520px){
+          #lckt{font-size:14px}
+          #lckt .lk-twin{grid-template-columns:1fr 1fr;gap:6px}
+          #lckt .lk-tbtn{padding:8px 6px;font-size:.82rem}
+          #lckt .lk-twbtn{padding:7px 6px}
+          #lckt .tw-n{font-size:.76rem}
+          #lckt .tw-d{font-size:.63rem}
+          #lckt .lk-sum{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+          #lckt .ls-i{flex:0 0 74px}
+          #lckt .ms-wk{font-size:.87rem}
+          #lckt .ms-rng{font-size:.72rem}
+          #lckt .ms-dt{font-size:.72rem}
+        }
+        @media(max-width:420px){
+          #lckt .lk-head h2{font-size:1.06rem}
+          #lckt .lk-head p{font-size:.78rem;line-height:1.45}
+          #lckt .lk-twin{grid-template-columns:1fr}
+          #lckt .lk-twbtn{text-align:center}
+          #lckt .tw-d{margin-top:2px}
+          #lckt .lk-sum{gap:5px}
+          #lckt .ls-i{flex:0 0 72px}
+          #lckt .lk-sec{font-size:.72rem}
+          #lckt .ms-tag{font-size:.65rem}
+          #lckt .lk-ref li,#lckt .lk-disc{font-size:.72rem}
+        }
+        </style>

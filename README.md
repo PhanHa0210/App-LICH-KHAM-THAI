@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App-LICH-KHAM-THAI
 
-## Getting Started
+Ứng dụng web tính lịch khám thai tự động theo ngày dự sinh (EDD), hỗ trợ đơn thai và song thai (DCDA, MCDA, MCMA). Xây dựng cho Phòng Khám Sản Phụ Khoa Màu Hồng — BSCKII Nguyễn Trọng Hùng, Bệnh Viện Phụ Sản Trung Ương.
 
-First, run the development server:
+## Tính năng
+
+- Vào lịch bằng số điện thoại (số đã có thì mở lại đúng lịch)
+- Tính lịch theo chuẩn Bộ Y tế Việt Nam 2021
+- Hỗ trợ con so / con dạ và 4 loại thai kỳ
+- Hiển thị mốc theo từng tam cá nguyệt, auto-scroll tới mốc hiện tại
+- Tự động lưu lịch theo số điện thoại (Supabase PostgreSQL)
+- Cảnh báo nguy cơ MCMA
+
+## Công nghệ
+
+| Thành phần | Công nghệ |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Cơ sở dữ liệu | Supabase |
+| Ngôn ngữ | TypeScript (strict) |
+| Styling | CSS thuần (lickham.css) |
+| Font | Nunito (Google Fonts) |
+
+## Cài đặt
 
 ```bash
+# Cài dependencies
+npm install
+
+# Chạy dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tạo file `web/.env.local` từ `web/.env.example`. Điền URL, anon key và `SUPABASE_SERVICE_ROLE_KEY`. Chạy `web/supabase/pregnancies.sql` rồi `web/supabase/appointment_milestones.sql` trong SQL Editor.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cấu trúc thư mục
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+web/src/
+├── app/                    # Next.js App Router pages
+│   ├── app/                # Dashboard lịch khám
+│   └── login/              # Nhập số điện thoại
+├── components/
+│   ├── ui/                 # Button, IconButton, ToggleButton
+│   ├── setup/              # ParityStep, TwinStep, EddStep
+│   ├── schedule/           # ScheduleHeader, MilestoneInfoBox
+│   ├── SetupForm.tsx       # Form thiết lập thai kỳ
+│   └── ScheduleResult.tsx  # Hiển thị lịch
+├── hooks/
+│   └── useScrollToMilestone.ts
+└── lib/
+    ├── schedule/           # build.ts, date.ts, copy.ts, types.ts
+    ├── pregnancy.ts        # PregnancyRow types + helpers
+    └── supabase/           # client.ts, server.ts
+```
 
-## Learn More
+## Database
 
-To learn more about Next.js, take a look at the following resources:
+Xem schema tại `web/supabase/pregnancies.sql`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run extract-schedule   # Trích xuất dữ liệu mốc từ reference/app.html
+```
