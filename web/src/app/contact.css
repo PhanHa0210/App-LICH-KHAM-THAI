@@ -10,7 +10,7 @@
   font-family: "Nunito", system-ui, sans-serif;
 }
 .lk-contact-with-nav {
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(86px + var(--lk-nav-bottom-gap) + env(safe-area-inset-bottom, 0px));
 }
 .lk-contact-toggle {
   position: relative;
