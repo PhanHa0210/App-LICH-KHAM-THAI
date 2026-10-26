@@ -1,12 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { savePregnancyAction } from "@/app/actions/pregnancy";
-import { leavePhone } from "@/app/actions/session";
-import type { ParityKey, TwinKey } from "@/lib/schedule/types";
-import { twinFromDb } from "@/lib/pregnancy";
 import type { PregnancyRow } from "@/lib/pregnancy";
+import { useSetupForm } from "@/hooks/useSetupForm";
+import { useLoadingOverlay } from "@/hooks/useLoadingOverlay";
 import IconButton from "@/components/ui/IconButton";
 import ParityStep from "@/components/setup/ParityStep";
 import TwinStep from "@/components/setup/TwinStep";
@@ -20,50 +16,18 @@ export default function SetupForm({
   phone: string;
   initialPregnancy: PregnancyRow | null;
 }) {
-  const router = useRouter();
-  const [par, setPar] = useState<ParityKey>(initialPregnancy?.parity ?? "so");
-  const [twin, setTwin] = useState<TwinKey>("don");
-  const [edd, setEdd] = useState("");
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (initialPregnancy) {
-      setEdd(initialPregnancy.edd);
-      setTwin(twinFromDb(initialPregnancy.pregnancy_type));
-      setPar(initialPregnancy.parity ?? "so");
-    }
-  }, [initialPregnancy]);
-
+  const { par, setPar, twin, setTwin, edd, setEdd, phase, error, handleSave, changePhone, busy } = useSetupForm(initialPregnancy);
   const isEditing = !!initialPregnancy;
   const showMcmaWarn = twin === "mcma";
-
-  const handleSave = useCallback(async () => {
-    if (!edd) {
-      alert("Vui lòng nhập ngày dự sinh!");
-      return;
-    }
-    setSaving(true);
-    const result = await savePregnancyAction(edd, par, twin);
-    setSaving(false);
-    if (!result.ok) {
-      alert(result.error ?? "Không lưu được. Kiểm tra Supabase và chạy migration SQL.");
-      return;
-    }
-    router.push("/app");
-    router.refresh();
-  }, [edd, par, twin, router]);
-
-  const changePhone = useCallback(() => {
-    void leavePhone();
-  }, []);
+  useLoadingOverlay(busy, phase === "leaving" ? "Đang đổi số điện thoại" : phase === "opening" ? "Đang mở lịch khám mới" : "Đang cập nhật lịch khám");
 
   return (
     <div id="lckt" className="lk-page-setup">
       <div className="lk-wrap">
         <ClinicBrand />
         <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
-          <IconButton variant="ghost" onClick={changePhone}>
-            Đổi số
+          <IconButton variant="ghost" onClick={changePhone} disabled={busy} aria-busy={phase === "leaving" || undefined}>
+            {phase === "leaving" ? "Đang đổi số…" : "Đổi số"}
           </IconButton>
         </div>
 
@@ -76,15 +40,20 @@ export default function SetupForm({
           <div className="lk-flow-note">
             {isEditing ? "✏️ Chỉnh sửa thông tin thai kỳ" : "Thiết lập nhanh theo 3 bước"} — {phone}
           </div>
-          <ParityStep value={par} onChange={setPar} />
-          <TwinStep value={twin} onChange={setTwin} />
-          <EddStep
-            value={edd}
-            onChange={setEdd}
-            onSave={handleSave}
-            saving={saving}
-            isEditing={isEditing}
-          />
+          <fieldset className="lk-setup-fields" disabled={busy} aria-busy={busy}>
+            <legend className="lk-sr-only">Thông tin thai kỳ</legend>
+            <ParityStep value={par} onChange={setPar} />
+            <TwinStep value={twin} onChange={setTwin} />
+            <EddStep
+              value={edd}
+              onChange={setEdd}
+              onSave={handleSave}
+              saving={phase === "saving" || phase === "opening"}
+              opening={phase === "opening"}
+              error={error}
+              isEditing={isEditing}
+            />
+          </fieldset>
         </div>
 
         {showMcmaWarn && (

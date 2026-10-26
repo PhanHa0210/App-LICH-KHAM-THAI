@@ -5,10 +5,12 @@ interface EddStepProps {
   onChange: (v: string) => void;
   onSave: () => void;
   saving: boolean;
+  opening?: boolean;
+  error?: string;
   isEditing: boolean;
 }
 
-export default function EddStep({ value, onChange, onSave, saving, isEditing }: EddStepProps) {
+export default function EddStep({ value, onChange, onSave, saving, opening, error, isEditing }: EddStepProps) {
   return (
     <div className="lk-step">
       <div className="lk-step-head">
@@ -22,11 +24,14 @@ export default function EddStep({ value, onChange, onSave, saving, isEditing }: 
             id="lkEdd"
             type="date"
             value={value}
+            aria-invalid={(!value && !!error) || undefined}
+            aria-describedby={error ? "lk-save-error" : undefined}
             onChange={(e) => onChange(e.target.value)}
           />
         </div>
       </div>
-      <Button loading={saving} onClick={onSave}>
+      {error && <p id="lk-save-error" className="lk-form-error" role="alert">{error}</p>}
+      <Button loading={saving} loadingLabel={opening ? "Đang mở lịch khám…" : "Đang cập nhật lịch…"} onClick={onSave}>
         {isEditing ? "Lưu thay đổi" : "Tạo lịch khám cá nhân hóa"}
       </Button>
     </div>

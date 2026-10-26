@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import RegisterPwa from "@/components/RegisterPwa";
 import FloatingContact from "@/components/FloatingContact";
+import LoadingProvider from "@/components/ui/LoadingProvider";
 import "./fonts.css";
 import "./globals.css";
 import "./lickham.css";
 import "./contact.css";
+import "./loading.css";
 
 const APP_NAME = "Lịch Khám Thai";
 const THEME_COLOR = "#f8e4eb";
@@ -45,8 +47,10 @@ export default function RootLayout({
     <html lang="vi">
       <body style={{ margin: 0 }}>
         <RegisterPwa />
-        {children}
-        <FloatingContact />
+        <LoadingProvider>
+          {children}
+          <FloatingContact />
+        </LoadingProvider>
       </body>
     </html>
   );

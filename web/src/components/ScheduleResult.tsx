@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { PregnancyRow } from "@/lib/pregnancy";
 import { twinFromDb } from "@/lib/pregnancy";
 import type { ScheduleFromDb } from "@/lib/milestones/types";
 import { useScheduleScroll } from "@/hooks/useScheduleScroll";
+import { useLoadingOverlay } from "@/hooks/useLoadingOverlay";
 import ScheduleHeader from "@/components/schedule/ScheduleHeader";
 import ScheduleHero from "@/components/schedule/ScheduleHero";
 import ScheduleNav, { type ScheduleTab } from "@/components/schedule/ScheduleNav";
@@ -25,6 +26,8 @@ export default function ScheduleResult({
   const router = useRouter();
   const { rows, summary } = schedule;
   const [tab, setTab] = useState<ScheduleTab>("soon");
+  const [editing, startEdit] = useTransition();
+  useLoadingOverlay(editing, "Đang mở thông tin thai kỳ");
   const isDa = pregnancy.parity === "da";
   const showMcmaWarn = twinFromDb(pregnancy.pregnancy_type) === "mcma";
   const list = rows.filter((row) => !row.isPast);
@@ -32,7 +35,7 @@ export default function ScheduleResult({
   const { scrollBodyRef, heroRef, todayRef, showBack, scrollTop, jumpToday } =
     useScheduleScroll(onSchedule);
 
-  const goEdit = useCallback(() => router.push("/app/setup"), [router]);
+  const goEdit = useCallback(() => startEdit(() => router.push("/app/setup")), [router]);
   const onNav = useCallback(
     (next: ScheduleTab) => {
       if (next === "soon" && tab === "soon") scrollTop("smooth");
@@ -54,7 +57,7 @@ export default function ScheduleResult({
           )}
 
           {tab === "info" ? (
-            <ScheduleHeader summary={summary} phone={pregnancy.phone} onEdit={goEdit} />
+            <ScheduleHeader summary={summary} phone={pregnancy.phone} onEdit={goEdit} editing={editing} />
           ) : (
             <>
               <div ref={heroRef}>
@@ -65,7 +68,7 @@ export default function ScheduleResult({
                 <div className="lk-emp">
                   <h3>Đã qua tất cả các mốc trong lịch này</h3>
                   <p>Chỉnh ngày dự sinh nếu lịch chưa đúng.</p>
-                  <Button onClick={goEdit} style={{ marginTop: 16, maxWidth: 260 }}>
+                  <Button onClick={goEdit} loading={editing} loadingLabel="Đang mở thông tin…" className="lk-empty-edit">
                     Chỉnh sửa thông tin
                   </Button>
                 </div>

@@ -7,10 +7,11 @@ interface ScheduleHeaderProps {
   summary: Summary | null;
   phone: string;
   onEdit: () => void;
+  editing?: boolean;
 }
 
 /** Thông tin thai kỳ, xếp dọc. Chỉnh sửa mở màn thiết lập. */
-export default function ScheduleHeader({ summary, phone, onEdit }: ScheduleHeaderProps) {
+export default function ScheduleHeader({ summary, phone, onEdit, editing }: ScheduleHeaderProps) {
   const rows = infoRows(summary, phone);
 
   return (
@@ -27,7 +28,7 @@ export default function ScheduleHeader({ summary, phone, onEdit }: ScheduleHeade
           </div>
         ))}
       </div>
-      <Button onClick={onEdit}>Chỉnh sửa thông tin</Button>
+      <Button onClick={onEdit} loading={editing} loadingLabel="Đang mở thông tin…">Chỉnh sửa thông tin</Button>
       <p className="lk-info-note">BSCKII Nguyễn Trọng Hùng — Bệnh Viện Phụ Sản Trung Ương</p>
     </div>
   );
