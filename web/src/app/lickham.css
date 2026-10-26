@@ -1,11 +1,8 @@
 /* Nền mây, thẻ kính và Nunito theo reference/so-thai-ky-source-ref. Mục hiển thị giữ nguyên. */
 :root {
-  --lk-nav-bottom-gap: 10px;
-}
-@media (max-width: 699px) {
-  :root {
-    --lk-nav-bottom-gap: 24px;
-  }
+  --lk-nav-bottom-offset: max(12px, env(safe-area-inset-bottom, 0px));
+  --lk-nav-height: 60px;
+  --lk-floating-bottom: calc(var(--lk-nav-bottom-offset) + var(--lk-nav-height) + 12px);
 }
 #lckt {
   all: initial;
@@ -37,6 +34,7 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 16px 64px;
 }
 /* Trang setup: scroll bình thường, không giới hạn chiều cao */
 #lckt.lk-page-setup {
@@ -969,9 +967,10 @@
   flex-shrink: 0;
   display: flex;
   gap: 6px;
-  margin: 0 14px calc(var(--lk-nav-bottom-gap) + env(safe-area-inset-bottom, 0px));
-  padding: 6px;
-  border-radius: 23px;
+  height: var(--lk-nav-height);
+  margin: 0 14px var(--lk-nav-bottom-offset);
+  padding: 5px;
+  border-radius: 21px;
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow: 0 8px 24px rgba(80, 40, 60, 0.12);
@@ -980,14 +979,14 @@
 }
 #lckt .lk-bottom-nav button {
   flex: 1;
-  min-height: 54px;
+  min-height: 48px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 17px;
+  border-radius: 15px;
   background: transparent;
   color: #987388;
   font-family: inherit;
@@ -1013,7 +1012,7 @@
 #lckt .lk-btn.lk-back-today {
   position: absolute;
   left: 50%;
-  bottom: calc(86px + var(--lk-nav-bottom-gap) + env(safe-area-inset-bottom, 0px));
+  bottom: var(--lk-floating-bottom);
   z-index: 4;
   width: auto;
   margin: 0;

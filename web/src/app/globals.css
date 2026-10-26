@@ -6,6 +6,7 @@ body {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #f8e4eb;
   background-image: url("/mom/clouds.jpg");
   background-repeat: no-repeat;

@@ -10,7 +10,7 @@
   font-family: "Nunito", system-ui, sans-serif;
 }
 .lk-contact-with-nav {
-  bottom: calc(86px + var(--lk-nav-bottom-gap) + env(safe-area-inset-bottom, 0px));
+  bottom: var(--lk-floating-bottom);
 }
 .lk-contact-toggle {
   position: relative;
@@ -155,7 +155,7 @@
   .lk-contact-hint { display: none; }
 }
 body:has(input:focus, textarea:focus, select:focus) .lk-contact { display: none; }
-#lckt.lk-has-nav .lk-scroll-body .lk-wrap { padding-bottom: 88px; }
+#lckt.lk-has-nav .lk-scroll-body .lk-wrap { padding-bottom: 64px; }
 #lckt.lk-page-setup .lk-wrap { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 700px) {
   .lk-contact { right: max(24px, calc((100vw - 640px) / 2)); }
