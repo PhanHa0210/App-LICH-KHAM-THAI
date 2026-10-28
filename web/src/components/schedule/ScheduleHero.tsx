@@ -1,11 +1,11 @@
 import type { BuildScheduleResult } from "@/lib/schedule/types";
+import Image from "next/image";
 
 type Summary = BuildScheduleResult["summary"];
 
-function splitWeek(gaStr: string): { num: string; rest: string } {
-  const match = gaStr.match(/^(\d+)\s+(.+)$/);
-  if (!match) return { num: "—", rest: gaStr };
-  return { num: match[1], rest: match[2] };
+function splitWeek(gaStr: string) {
+  const match = gaStr.match(/^(\d+)\s+tuần(?:\s+(\d+)\s+ngày)?$/);
+  return match ? { weeks: match[1], days: match[2] } : null;
 }
 
 function progressOf(gaStr: string): number {
@@ -16,43 +16,88 @@ function progressOf(gaStr: string): number {
   return Math.max(0, Math.min(100, Math.round((days / 280) * 100)));
 }
 
-export default function ScheduleHero({ summary }: { summary: Summary }) {
+export default function ScheduleHero({
+  summary,
+  daysUntilDue,
+  compact = false,
+}: {
+  summary: Summary;
+  daysUntilDue: number;
+  compact?: boolean;
+}) {
   const week = splitWeek(summary.gaStr);
   const progress = progressOf(summary.gaStr);
+  const hasCountdown = Number.isFinite(daysUntilDue);
+  const countdownLabel = daysUntilDue > 0 ? "Còn lại" : daysUntilDue === 0 ? "Ngày dự sinh" : "Qua ngày dự sinh";
+  const age = (
+    <h2 className={`lk-hero-age${week ? "" : " lk-hero-age-fallback"}`} aria-label={summary.gaStr}>
+      {week ? (
+        <><strong>{week.weeks}</strong><span>tuần</span>{week.days && <span className="lk-hero-age-days">{week.days} ngày</span>}</>
+      ) : summary.gaStr}
+    </h2>
+  );
+  const countdown = hasCountdown && (
+    <p className="lk-hero-countdown">
+      {daysUntilDue > 0 ? (
+        <>Còn <strong>{daysUntilDue}</strong> ngày</>
+      ) : daysUntilDue === 0 ? (
+        <>Dự sinh hôm nay</>
+      ) : (
+        <>Đã qua <strong>{Math.abs(daysUntilDue)}</strong> ngày</>
+      )}
+    </p>
+  );
+  const progressBar = (
+    <div className="lk-progress" aria-hidden>
+      <i style={{ width: `${progress}%` }} />
+    </div>
+  );
 
   return (
-    <>
-      <div className="lk-greet">
-        <div className="lk-kicker">Mỗi ngày, cùng mẹ</div>
-        <h1>Chào mẹ bầu ♡</h1>
-      </div>
-      <section className="lk-hero">
+    <section className={`lk-hero${compact ? " is-compact" : ""}`}>
+      <div className="lk-hero-expanded" aria-hidden={compact || undefined}>
+        <Image className="lk-hero-illustration" src="/mom/pregnancy-corner.png" alt="" width={320} height={320} sizes="(max-width: 480px) 180px, 230px" />
         <div className="lk-kicker">Hôm nay bé được</div>
-        <h2>
-          {week.num}
-          {week.rest ? <span> {week.rest}</span> : null}
-        </h2>
-        <p className="lk-hero-due">
-          Dự sinh <b>{summary.fdEdd}</b>
-        </p>
-        <div className="lk-heart" aria-hidden>
-          <svg viewBox="0 0 24 24">
-            <path d="M12 20S2 14 2 7a5 5 0 0 1 10-1A5 5 0 0 1 22 7c0 7-10 13-10 13Z" />
-          </svg>
-          <span>
-            Bé yêu
-            <br />
-            của mẹ
-          </span>
-        </div>
-        <div className="lk-progress" aria-hidden>
-          <i style={{ width: `${progress}%` }} />
-        </div>
+        {age}
+        <dl className="lk-hero-facts">
+          <div>
+            <dt><HeroFactIcon kind="calendar" />Ngày dự sinh</dt>
+            <dd>{summary.fdEdd}</dd>
+          </div>
+          {hasCountdown && (
+            <div>
+              <dt><HeroFactIcon kind="clock" />{countdownLabel}</dt>
+              <dd>{daysUntilDue === 0 ? "Hôm nay" : <><strong>{Math.abs(daysUntilDue)}</strong><span> ngày</span></>}</dd>
+            </div>
+          )}
+        </dl>
+        {progressBar}
         <div className="lk-progress-cap">
-          <span>Hành trình thai kỳ</span>
+          <span>0 tuần</span>
           <span>40 tuần</span>
         </div>
-      </section>
-    </>
+      </div>
+      <div className="lk-hero-condensed" aria-hidden={!compact || undefined}>
+        <div className="lk-hero-compact-row">
+          {age}
+          {countdown}
+        </div>
+        {progressBar}
+      </div>
+    </section>
+  );
+}
+
+function HeroFactIcon({ kind }: { kind: "calendar" | "clock" }) {
+  return (
+    <span className="lk-hero-fact-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        {kind === "calendar" ? (
+          <><rect x="4" y="5" width="16" height="16" rx="3" /><path d="M8 3v4m8-4v4M4 11h16" /></>
+        ) : (
+          <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>
+        )}
+      </svg>
+    </span>
   );
 }

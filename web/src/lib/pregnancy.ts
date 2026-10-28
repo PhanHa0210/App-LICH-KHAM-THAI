@@ -13,8 +13,6 @@ export interface PregnancyRow {
   created_at?: string;
 }
 
-export const PARITY_KEY = "lk-parity";
-
 export function twinFromDb(t: PregnancyType): TwinKey {
   if (t === "single") return "don";
   if (t === "DCDA") return "dcda";

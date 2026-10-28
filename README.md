@@ -7,7 +7,8 @@
 - Vào lịch bằng số điện thoại (số đã có thì mở lại đúng lịch)
 - Tính lịch theo chuẩn Bộ Y tế Việt Nam 2021
 - Hỗ trợ con so / con dạ và 4 loại thai kỳ
-- Hiển thị mốc theo từng tam cá nguyệt, auto-scroll tới mốc hiện tại
+- Hiển thị mốc theo từng tam cá nguyệt và nút trở lại mốc hiện tại
+- Thẻ tuổi thai có đếm ngày dự sinh, thu gọn khi cuộn lịch
 - Tự động lưu lịch theo số điện thoại (Supabase PostgreSQL)
 - Cảnh báo nguy cơ MCMA
 
@@ -19,13 +20,13 @@
 | Cơ sở dữ liệu | Supabase |
 | Ngôn ngữ | TypeScript (strict) |
 | Styling | CSS thuần (lickham.css) |
-| Font | Nunito (Google Fonts) |
+| Font | Nunito (lưu tại dự án) |
 
 ## Cài đặt
 
 ```bash
 # Cài dependencies
-npm install
+npm install --prefix web
 
 # Chạy dev server
 npm run dev
@@ -47,9 +48,10 @@ web/src/
 │   ├── SetupForm.tsx       # Form thiết lập thai kỳ
 │   └── ScheduleResult.tsx  # Hiển thị lịch
 ├── hooks/
-│   └── useScrollToMilestone.ts
+│   ├── useScheduleScroll.ts
+│   └── useStickyHero.ts
 └── lib/
-    ├── schedule/           # build.ts, date.ts, copy.ts, types.ts
+    ├── schedule/           # build.ts, date.ts, types.ts
     ├── pregnancy.ts        # PregnancyRow types + helpers
     └── supabase/           # client.ts, server.ts
 ```

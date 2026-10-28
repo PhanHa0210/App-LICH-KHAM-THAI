@@ -8,7 +8,7 @@ import type { ScheduleFromDb } from "@/lib/milestones/types";
 import { useScheduleScroll } from "@/hooks/useScheduleScroll";
 import { useLoadingOverlay } from "@/hooks/useLoadingOverlay";
 import ScheduleHeader from "@/components/schedule/ScheduleHeader";
-import ScheduleHero from "@/components/schedule/ScheduleHero";
+import StickyScheduleHero from "@/components/schedule/StickyScheduleHero";
 import ScheduleNav, { type ScheduleTab } from "@/components/schedule/ScheduleNav";
 import MilestoneList from "@/components/schedule/MilestoneList";
 import Button from "@/components/ui/Button";
@@ -18,10 +18,12 @@ import ScheduleSources from "@/components/ScheduleSources";
 export default function ScheduleResult({
   pregnancy,
   schedule,
+  daysUntilDue,
   loadError,
 }: {
   pregnancy: PregnancyRow;
   schedule: ScheduleFromDb;
+  daysUntilDue: number;
   loadError?: string;
 }) {
   const router = useRouter();
@@ -40,7 +42,10 @@ export default function ScheduleResult({
   const onNav = useCallback(
     (next: ScheduleTab) => {
       if (next === "soon" && tab === "soon") scrollTop("smooth");
-      else setTab(next);
+      else {
+        scrollTop("auto");
+        setTab(next);
+      }
     },
     [scrollTop, tab],
   );
@@ -61,9 +66,11 @@ export default function ScheduleResult({
             <ScheduleHeader summary={summary} onEdit={goEdit} editing={editing} />
           ) : (
             <>
-              <div ref={heroRef}>
-                <ScheduleHero summary={summary} />
+              <div className="lk-greet">
+                <div className="lk-kicker">Mỗi ngày, cùng mẹ</div>
+                <h1>Chào mẹ bầu ♡</h1>
               </div>
+              <StickyScheduleHero summary={summary} daysUntilDue={daysUntilDue} scrollBodyRef={scrollBodyRef} heroRef={heroRef} />
               {showMcmaWarn && <McmaWarn />}
               {list.length === 0 ? (
                 <div className="lk-emp">

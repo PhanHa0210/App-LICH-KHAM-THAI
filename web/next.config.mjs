@@ -4,7 +4,6 @@ import withSerwistInit from "@serwist/next";
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
-  experimental: {},
 };
 
 const withSerwist = withSerwistInit({

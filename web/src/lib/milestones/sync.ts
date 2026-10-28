@@ -3,8 +3,7 @@ import { buildSchedule } from "@/lib/schedule/build";
 import type { BuildScheduleResult, ParityKey } from "@/lib/schedule/types";
 import type { PregnancyType } from "@/lib/pregnancy";
 import { twinFromDb } from "@/lib/pregnancy";
-import { milestoneKeyFromRow, serializeBuiltRow, toYmd } from "./serialize";
-import { deserializeBuiltRow } from "./serialize";
+import { deserializeBuiltRow, milestoneKeyFromRow, serializeBuiltRow, toYmd } from "./serialize";
 import type { AppointmentMilestoneRow, ScheduleFromDb, ScheduleSummary } from "./types";
 
 export async function syncMilestonesForPregnancy(

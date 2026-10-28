@@ -3,6 +3,7 @@ import { PREGNANCY_SELECT, loadScheduleForPregnancy } from "@/lib/milestones/loa
 import type { PregnancyRow } from "@/lib/pregnancy";
 import { readPhone } from "@/lib/session";
 import { createAdminClient, MISSING_SERVICE_ROLE } from "@/lib/supabase/server";
+import { dif, pd, vnTodayYmd } from "@/lib/schedule/date";
 import { redirect } from "next/navigation";
 
 export default async function AppPage() {
@@ -28,7 +29,9 @@ export default async function AppPage() {
 
   const { schedule, error: loadError } = await loadScheduleForPregnancy(supabase, row);
 
-  return <ScheduleResult pregnancy={row} schedule={schedule} loadError={loadError} />;
+  const daysUntilDue = dif(pd(row.edd), pd(vnTodayYmd()));
+
+  return <ScheduleResult pregnancy={row} schedule={schedule} daysUntilDue={daysUntilDue} loadError={loadError} />;
 }
 
 function DataNotice({ title, body }: { title: string; body: string }) {
