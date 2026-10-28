@@ -1104,12 +1104,20 @@
   margin-top: 16px;
 }
 #lckt .lk-info-note {
-  margin: 14px 4px 0;
-  font-size: 0.78rem;
+  margin: 18px 4px 0;
+  font-size: 0.86rem;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.5;
   text-align: center;
-  color: var(--lk-text-secondary);
+  color: var(--lk-text);
+}
+#lckt .lk-info-note strong {
+  display: block;
+  font: inherit;
+}
+#lckt .lk-info-note span {
+  display: block;
+  margin-top: 3px;
 }
 #lckt .lk-info-unavailable { text-align: center; font-size: 0.88rem; color: var(--lk-text-secondary); }
 #lckt .lk-bottom-nav {

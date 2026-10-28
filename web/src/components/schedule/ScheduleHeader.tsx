@@ -61,7 +61,10 @@ export default function ScheduleHeader({ summary, onEdit, editing }: ScheduleHea
         )}
       </section>
       <Button onClick={onEdit} loading={editing} loadingLabel="Đang mở thông tin…">Chỉnh sửa thông tin</Button>
-      <p className="lk-info-note">BSCKII Nguyễn Trọng Hùng — Bệnh Viện Phụ Sản Trung Ương</p>
+      <p className="lk-info-note">
+        <strong>BSCKII Nguyễn Trọng Hùng</strong>
+        <span>Bệnh viện Phụ Sản Trung Ương</span>
+      </p>
     </div>
   );
 }
