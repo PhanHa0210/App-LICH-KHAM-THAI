@@ -1,4 +1,8 @@
+"use client";
+
 import Button from "@/components/ui/Button";
+import { useEddInput } from "@/hooks/useEddInput";
+import { parseEddInput } from "@/lib/schedule/eddInput";
 
 interface EddStepProps {
   value: string;
@@ -11,6 +15,7 @@ interface EddStepProps {
 }
 
 export default function EddStep({ value, onChange, onSave, saving, opening, error, isEditing }: EddStepProps) {
+  const { inputRef, handleChange } = useEddInput(value, onChange);
   return (
     <div className="lk-step">
       <div className="lk-step-head">
@@ -22,12 +27,26 @@ export default function EddStep({ value, onChange, onSave, saving, opening, erro
           <label htmlFor="lkEdd">Ngày dự sinh (EDD)</label>
           <input
             id="lkEdd"
-            type="date"
+            ref={inputRef}
+            className="lk-edd-input"
+            type="text"
+            inputMode="numeric"
+            enterKeyHint="done"
+            autoComplete="off"
+            placeholder="dd/mm/yyyy"
+            maxLength={10}
             value={value}
-            aria-invalid={(!value && !!error) || undefined}
-            aria-describedby={error ? "lk-save-error" : undefined}
-            onChange={(e) => onChange(e.target.value)}
+            aria-invalid={(!!error && !parseEddInput(value)) || undefined}
+            aria-describedby={`lk-edd-hint${error ? " lk-save-error" : ""}`}
+            onChange={handleChange}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                onSave();
+              }
+            }}
           />
+          <p id="lk-edd-hint" className="lk-field-hint">Nhập 8 số theo thứ tự ngày, tháng, năm.</p>
         </div>
       </div>
       {error && <p id="lk-save-error" className="lk-form-error" role="alert">{error}</p>}

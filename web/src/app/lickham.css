@@ -319,6 +319,10 @@
   outline-offset: 2px;
   background: #fff;
 }
+#lckt .lk-field .lk-edd-input { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+#lckt .lk-field input::placeholder { color: var(--lk-text-secondary); opacity: .75; }
+#lckt .lk-field input[aria-invalid="true"] { border-color: #b4233b; }
+#lckt .lk-field-hint { margin: 8px 0 0; color: var(--lk-text-secondary); font-size: .76rem; line-height: 1.5; }
 #lckt .lk-btn {
   width: 100%;
   display: inline-flex;
@@ -428,6 +432,66 @@
 }
 #lckt .lk-ms.past {
   border-left-color: rgba(156, 163, 175, 0.7);
+}
+#lckt .lk-ms-accordion { padding: 0; }
+#lckt .ms-accordion-trigger {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px;
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#lckt .ms-accordion-trigger > .ms-status:not(:empty) { display: block; }
+#lckt .ms-accordion-heading { display: flex; align-items: center; gap: 12px; }
+#lckt .ms-accordion-heading .ms-nm { display: block; flex: 1; min-width: 0; margin: 0; }
+#lckt .ms-accordion-action {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 34px;
+  margin: 10px 0 0 auto;
+  padding: 6px 0;
+  color: var(--c-primary-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#lckt .lk-ms-accordion.is-open .ms-accordion-action {
+  color: var(--lk-text-secondary);
+}
+#lckt .ms-accordion-chevron {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+#lckt .ms-accordion-chevron svg { width: 18px; height: 18px; }
+#lckt .lk-ms-accordion.is-open .ms-accordion-chevron {
+  transform: rotate(180deg);
+}
+#lckt .ms-accordion-body {
+  margin: 0 14px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-primary-border);
+}
+#lckt .ms-accordion-body[hidden] { display: none; }
+@media (hover: hover) {
+  #lckt .ms-accordion-trigger:hover { background: rgba(255, 255, 255, .22); }
+  #lckt .ms-accordion-trigger:hover .ms-accordion-action { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #lckt .ms-accordion-chevron { transition: transform .18s ease; }
+  #lckt .ms-accordion-body:not([hidden]) { animation: lk-milestone-reveal .16s ease-out; }
+  @keyframes lk-milestone-reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
 }
 #lckt .ms-hd {
   display: flex;
@@ -1105,7 +1169,7 @@
   color: var(--c-primary-dark);
   box-shadow: 0 3px 12px rgba(191, 86, 117, 0.16);
 }
-#lckt .lk-btn.lk-back-today {
+#lckt .lk-btn.lk-back-schedule {
   position: absolute;
   left: 50%;
   bottom: var(--lk-floating-bottom);

@@ -35,7 +35,7 @@ export default function ScheduleResult({
   const showMcmaWarn = twinFromDb(pregnancy.pregnancy_type) === "mcma";
   const list = rows.filter((row) => !row.isPast);
   const onSchedule = tab === "soon";
-  const { scrollBodyRef, heroRef, todayRef, showBack, scrollTop, jumpToday } =
+  const { scrollBodyRef, heroRef, firstMilestoneRef, showBack, scrollTop, jumpFirstMilestone } =
     useScheduleScroll(onSchedule);
 
   const goEdit = useCallback(() => startEdit(() => router.push("/app/setup")), [router]);
@@ -81,7 +81,7 @@ export default function ScheduleResult({
                   </Button>
                 </div>
               ) : (
-                <MilestoneList rows={list} isDa={isDa} todayRef={todayRef} />
+                <MilestoneList rows={list} isDa={isDa} firstMilestoneRef={firstMilestoneRef} />
               )}
             </>
           )}
@@ -90,8 +90,8 @@ export default function ScheduleResult({
       </div>
       {onSchedule && <div className="lk-hero-dock" ref={heroRef} />}
       {onSchedule && showBack && (
-        <Button className="lk-back-today" onClick={jumpToday}>
-          ↑ Lịch hôm nay
+        <Button className="lk-back-schedule" onClick={jumpFirstMilestone}>
+          ↑ Lịch sắp tới
         </Button>
       )}
       <ScheduleNav tab={tab} onChange={onNav} />

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { syncMilestonesForPregnancy } from "@/lib/milestones/sync";
 import { twinToDb } from "@/lib/pregnancy";
 import { buildSchedule } from "@/lib/schedule/build";
+import { isValidEdd } from "@/lib/schedule/eddInput";
 import type { ParityKey, TwinKey } from "@/lib/schedule/types";
 import { readPhone } from "@/lib/session";
 import { createAdminClient, MISSING_SERVICE_ROLE } from "@/lib/supabase/server";
@@ -17,6 +18,8 @@ export async function savePregnancyAction(
 ): Promise<SavePregnancyResult> {
   const phone = readPhone();
   if (!phone) return { ok: false, error: "Chưa nhập số điện thoại." };
+
+  if (!isValidEdd(edd)) return { ok: false, error: "Ngày dự sinh không hợp lệ. Mẹ vui lòng kiểm tra lại." };
 
   const supabase = createAdminClient();
   if (!supabase) return { ok: false, error: MISSING_SERVICE_ROLE };

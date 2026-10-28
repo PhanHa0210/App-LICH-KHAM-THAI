@@ -2,20 +2,22 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** Cuộn lịch và đưa mốc hiện tại về dưới thẻ tuổi thai đang ghim. */
+const SHOW_BACK_AFTER_PX = 120;
+
+/** Hiện nút khi cuộn xuống; đưa người dùng về mốc đầu tiên của lịch sắp tới. */
 export function useScheduleScroll(active: boolean) {
   const scrollBodyRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
-  const todayRef = useRef<HTMLDivElement>(null);
+  const firstMilestoneRef = useRef<HTMLDivElement>(null);
   const [showBack, setShowBack] = useState(false);
 
   const scrollTop = useCallback((behavior: ScrollBehavior = "smooth") => {
     scrollBodyRef.current?.scrollTo({ top: 0, behavior });
   }, []);
 
-  const jumpToday = useCallback(() => {
+  const jumpFirstMilestone = useCallback(() => {
     const container = scrollBodyRef.current;
-    const target = todayRef.current;
+    const target = firstMilestoneRef.current;
     if (!container || !target) {
       scrollTop("smooth");
       return;
@@ -40,18 +42,9 @@ export function useScheduleScroll(active: boolean) {
       setShowBack(false);
       return;
     }
-    const hero = heroRef.current;
     let scrollFrame = 0;
     const update = () => {
-      const target = todayRef.current;
-      const card = hero?.querySelector<HTMLElement>(".lk-hero-float.is-visible .lk-hero");
-      const containerTop = container.getBoundingClientRect().top;
-      const visibleTop = card
-        ? Math.max(containerTop, card.getBoundingClientRect().bottom)
-        : containerTop;
-      const passed =
-        !!target &&
-        target.getBoundingClientRect().bottom < visibleTop + 8;
+      const passed = container.scrollTop > SHOW_BACK_AFTER_PX;
       setShowBack((prev) => (prev === passed ? prev : passed));
     };
     const onScroll = () => {
@@ -68,5 +61,5 @@ export function useScheduleScroll(active: boolean) {
     };
   }, [active]);
 
-  return { scrollBodyRef, heroRef, todayRef, showBack, scrollTop, jumpToday };
+  return { scrollBodyRef, heroRef, firstMilestoneRef, showBack, scrollTop, jumpFirstMilestone };
 }

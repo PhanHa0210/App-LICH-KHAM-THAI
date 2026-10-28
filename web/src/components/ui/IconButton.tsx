@@ -6,6 +6,7 @@ const VARIANT_CLASSES = {
   contact: "lk-contact-toggle",
   dismiss: "lk-contact-dismiss",
   nav: "lk-nav-item",
+  accordion: "ms-accordion-trigger",
 } as const;
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
