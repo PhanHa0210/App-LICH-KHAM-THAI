@@ -1,7 +1,7 @@
 export default function ScheduleSources() {
   return (
     <details className="lk-ref">
-      <summary className="lk-ref-t">📚 Tài liệu tham khảo và miễn trừ trách nhiệm</summary>
+      <summary className="lk-ref-t">📚 Tài liệu tham khảo và tuyên bố trách nhiệm</summary>
       <ol>
         <li>
           ISUOG Practice Guidelines: role of ultrasound in twin pregnancy. <em>Ultrasound Obstet Gynecol.</em> 2016;47(2):247–263.
