@@ -88,6 +88,7 @@ export default function ScheduleResult({
           <ScheduleSources />
         </div>
       </div>
+      {onSchedule && <div className="lk-hero-dock" ref={heroRef} />}
       {onSchedule && showBack && (
         <Button className="lk-back-today" onClick={jumpToday}>
           ↑ Lịch hôm nay

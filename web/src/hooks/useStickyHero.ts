@@ -2,40 +2,54 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-const COMPACT_ENTER_OFFSET = 8;
-const COMPACT_EXIT_OFFSET = 16;
+const REVEAL_DELAY_MS = 200;
+const REVEAL_OFFSET = 4;
+const HIDE_OFFSET = 12;
 
-/** Chỉ đo bố cục lúc kích thước đổi; cuộn chỉ kiểm tra ngưỡng đã lưu. */
+/** Thẻ lớn cuộn tự nhiên; thanh gọn xuất hiện sau khi thẻ lớn đã rời màn hình. */
 export function useStickyHero(
   active: boolean,
   scrollBodyRef: RefObject<HTMLDivElement>,
   heroRef: RefObject<HTMLDivElement>,
 ) {
-  const heroAnchorRef = useRef<HTMLDivElement>(null);
-  const [heroCompact, setHeroCompact] = useState(false);
+  const heroSourceRef = useRef<HTMLDivElement>(null);
+  const [heroDock, setHeroDock] = useState<HTMLDivElement | null>(null);
+  const [heroVisible, setHeroVisible] = useState(false);
 
   useEffect(() => {
-    setHeroCompact(false);
+    setHeroVisible(false);
     const container = scrollBodyRef.current;
-    const hero = heroRef.current;
-    const anchor = heroAnchorRef.current;
-    const card = hero?.querySelector<HTMLElement>(".lk-hero");
-    const expanded = card?.querySelector<HTMLElement>(".lk-hero-expanded");
-    const condensed = card?.querySelector<HTMLElement>(".lk-hero-condensed");
-    if (!active || !container || !hero || !anchor || !card || !expanded || !condensed) return;
+    const source = heroSourceRef.current;
+    const dock = heroRef.current;
+    setHeroDock(active ? dock : null);
+    if (!active || !container || !source || !dock) return;
 
-    let compact = false;
+    let visible = false;
     let threshold = 0;
     let scrollFrame = 0;
     let resizeFrame = 0;
+    let revealTimer: ReturnType<typeof setTimeout> | null = null;
     let disposed = false;
+    const cancelReveal = () => {
+      if (revealTimer !== null) clearTimeout(revealTimer);
+      revealTimer = null;
+    };
     const update = () => {
-      const next = compact
-        ? container.scrollTop > threshold - COMPACT_EXIT_OFFSET
-        : container.scrollTop > threshold + COMPACT_ENTER_OFFSET;
-      if (next === compact) return;
-      compact = next;
-      setHeroCompact(next);
+      if (container.scrollTop >= threshold + REVEAL_OFFSET) {
+        if (visible || revealTimer !== null) return;
+        revealTimer = setTimeout(() => {
+          revealTimer = null;
+          if (disposed || container.scrollTop < threshold + REVEAL_OFFSET) return;
+          visible = true;
+          setHeroVisible(true);
+        }, REVEAL_DELAY_MS);
+      } else {
+        cancelReveal();
+        if (visible && container.scrollTop < threshold - HIDE_OFFSET) {
+          visible = false;
+          setHeroVisible(false);
+        }
+      }
     };
     const onScroll = () => {
       if (!scrollFrame) {
@@ -44,14 +58,7 @@ export function useStickyHero(
     };
     const measure = () => {
       resizeFrame = 0;
-      const inset = parseFloat(window.getComputedStyle(hero).top) || 0;
-      const style = window.getComputedStyle(card);
-      const border = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
-      threshold = container.scrollTop + anchor.getBoundingClientRect().top - container.getBoundingClientRect().top - inset;
-      const expandedHeight = expanded.getBoundingClientRect().height + border;
-      const compactHeight = condensed.getBoundingClientRect().height + border;
-      hero.style.setProperty("--lk-hero-expanded-height", `${expandedHeight}px`);
-      hero.style.setProperty("--lk-hero-compact-height", `${compactHeight}px`);
+      threshold = container.scrollTop + source.getBoundingClientRect().bottom - container.getBoundingClientRect().top;
       update();
     };
     const onResize = () => {
@@ -60,22 +67,20 @@ export function useStickyHero(
 
     measure();
     const observer = new ResizeObserver(onResize);
-    observer.observe(expanded);
-    observer.observe(condensed);
+    observer.observe(source);
     container.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     document.fonts?.ready.then(() => { if (!disposed) onResize(); });
     return () => {
       disposed = true;
+      cancelReveal();
       window.cancelAnimationFrame(scrollFrame);
       window.cancelAnimationFrame(resizeFrame);
       observer.disconnect();
       container.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      hero.style.removeProperty("--lk-hero-expanded-height");
-      hero.style.removeProperty("--lk-hero-compact-height");
     };
   }, [active, scrollBodyRef, heroRef]);
 
-  return { heroAnchorRef, heroCompact };
+  return { heroSourceRef, heroDock, heroVisible };
 }

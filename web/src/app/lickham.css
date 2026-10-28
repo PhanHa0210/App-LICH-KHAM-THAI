@@ -723,19 +723,29 @@
   letter-spacing: -0.6px;
   color: var(--lk-text);
 }
-#lckt .lk-hero-sticky {
-  position: sticky;
+#lckt .lk-hero-source { margin-bottom: 16px; }
+#lckt .lk-hero-dock {
+  position: absolute;
   top: calc(8px + env(safe-area-inset-top, 0px));
+  left: 50%;
   z-index: 5;
-  margin-bottom: 16px;
-  height: var(--lk-hero-expanded-height, auto);
+  width: 100%;
+  max-width: 480px;
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
+  transform: translateX(-50%);
   pointer-events: none;
-  overflow-anchor: none;
 }
-#lckt .lk-hero-anchor { height: 0; overflow-anchor: none; }
-#lckt .lk-hero-sticky .lk-hero {
-  margin-bottom: 0;
-  pointer-events: auto;
+#lckt .lk-hero-float {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-100% - 20px - env(safe-area-inset-top, 0px)));
+  pointer-events: none;
+}
+#lckt .lk-hero-float.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 #lckt .lk-hero {
   --lk-hero-accent: #cf2f62;
@@ -743,8 +753,7 @@
   --lk-hero-muted: #777181;
   position: relative;
   overflow: hidden;
-  margin-bottom: 16px;
-  height: var(--lk-hero-expanded-height, auto);
+  margin: 0;
   contain: layout style;
   border-radius: 28px;
   background: var(--lk-glass-surface);
@@ -766,15 +775,7 @@
   pointer-events: none;
 }
 #lckt .lk-hero-condensed {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
   padding: 12px 16px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(6px);
 }
 #lckt .lk-hero-age {
   display: flex;
@@ -893,22 +894,7 @@
   #lckt .lk-hero-expanded .lk-progress-cap { display: none; }
   #lckt .lk-hero-expanded .lk-progress { margin-top: 12px; }
 }
-#lckt .lk-hero-sticky .lk-hero.is-compact {
-  height: var(--lk-hero-compact-height, auto);
-  border-radius: 20px;
-}
-#lckt .lk-hero.is-compact .lk-hero-expanded {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-6px);
-}
-#lckt .lk-hero.is-compact .lk-hero-condensed {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
+#lckt .lk-hero.is-compact { border-radius: 20px; }
 #lckt .lk-hero-compact-row {
   display: flex;
   flex-wrap: wrap;
@@ -927,11 +913,10 @@
 #lckt .lk-hero-condensed .lk-hero-countdown { margin-left: auto; text-align: right; }
 #lckt .lk-hero-condensed .lk-progress { margin-top: 10px; height: 6px; }
 @media (prefers-reduced-motion: no-preference) {
-  #lckt .lk-hero { transition: height .24s cubic-bezier(.2,.75,.25,1), border-radius .24s ease; }
-  #lckt .lk-hero-expanded,
-  #lckt .lk-hero-condensed { transition: opacity .16s ease, transform .24s ease, visibility 0s linear .16s; }
-  #lckt .lk-hero:not(.is-compact) .lk-hero-expanded,
-  #lckt .lk-hero.is-compact .lk-hero-condensed { transition-delay: .04s, 0s, 0s; }
+  #lckt .lk-hero-float {
+    transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .18s ease, visibility 0s linear .28s;
+  }
+  #lckt .lk-hero-float.is-visible { transition-delay: 0s; }
   #lckt .lk-progress i { animation: lk-progress-grow 1.2s ease-out both; }
   #lckt .lk-progress i::after { animation: lk-progress-shine 7s ease-in-out infinite; }
   @keyframes lk-progress-grow { from { transform: scaleX(.9); } to { transform: scaleX(1); } }

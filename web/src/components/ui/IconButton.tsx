@@ -4,6 +4,7 @@ const VARIANT_CLASSES = {
   edit: "lk-btn-edit",
   ghost: "lk-btn-ghost",
   contact: "lk-contact-toggle",
+  dismiss: "lk-contact-dismiss",
   nav: "lk-nav-item",
 } as const;
 

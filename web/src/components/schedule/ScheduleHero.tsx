@@ -55,35 +55,38 @@ export default function ScheduleHero({
 
   return (
     <section className={`lk-hero${compact ? " is-compact" : ""}`}>
-      <div className="lk-hero-expanded" aria-hidden={compact || undefined}>
-        <Image className="lk-hero-illustration" src="/mom/pregnancy-corner.png" alt="" width={320} height={320} sizes="(max-width: 480px) 180px, 230px" />
-        <div className="lk-kicker">Hôm nay bé được</div>
-        {age}
-        <dl className="lk-hero-facts">
-          <div>
-            <dt><HeroFactIcon kind="calendar" />Ngày dự sinh</dt>
-            <dd>{summary.fdEdd}</dd>
+      {compact ? (
+        <div className="lk-hero-condensed">
+          <div className="lk-hero-compact-row">
+            {age}
+            {countdown}
           </div>
-          {hasCountdown && (
-            <div>
-              <dt><HeroFactIcon kind="clock" />{countdownLabel}</dt>
-              <dd>{daysUntilDue === 0 ? "Hôm nay" : <><strong>{Math.abs(daysUntilDue)}</strong><span> ngày</span></>}</dd>
-            </div>
-          )}
-        </dl>
-        {progressBar}
-        <div className="lk-progress-cap">
-          <span>0 tuần</span>
-          <span>40 tuần</span>
+          {progressBar}
         </div>
-      </div>
-      <div className="lk-hero-condensed" aria-hidden={!compact || undefined}>
-        <div className="lk-hero-compact-row">
+      ) : (
+        <div className="lk-hero-expanded">
+          <Image className="lk-hero-illustration" src="/mom/pregnancy-corner.png" alt="" width={320} height={320} sizes="(max-width: 480px) 180px, 230px" />
+          <div className="lk-kicker">Hôm nay bé được</div>
           {age}
-          {countdown}
+          <dl className="lk-hero-facts">
+            <div>
+              <dt><HeroFactIcon kind="calendar" />Ngày dự sinh</dt>
+              <dd>{summary.fdEdd}</dd>
+            </div>
+            {hasCountdown && (
+              <div>
+                <dt><HeroFactIcon kind="clock" />{countdownLabel}</dt>
+                <dd>{daysUntilDue === 0 ? "Hôm nay" : <><strong>{Math.abs(daysUntilDue)}</strong><span> ngày</span></>}</dd>
+              </div>
+            )}
+          </dl>
+          {progressBar}
+          <div className="lk-progress-cap">
+            <span>0 tuần</span>
+            <span>40 tuần</span>
+          </div>
         </div>
-        {progressBar}
-      </div>
+      )}
     </section>
   );
 }

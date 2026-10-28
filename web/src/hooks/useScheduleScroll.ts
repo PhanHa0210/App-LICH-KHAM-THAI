@@ -41,10 +41,10 @@ export function useScheduleScroll(active: boolean) {
       return;
     }
     const hero = heroRef.current;
-    const card = hero?.querySelector<HTMLElement>(".lk-hero") ?? hero;
     let scrollFrame = 0;
     const update = () => {
       const target = todayRef.current;
+      const card = hero?.querySelector<HTMLElement>(".lk-hero-float.is-visible .lk-hero");
       const containerTop = container.getBoundingClientRect().top;
       const visibleTop = card
         ? Math.max(containerTop, card.getBoundingClientRect().bottom)
