@@ -122,22 +122,6 @@ export function buildSchedule(
     }
     const noteStr = nts.join(" ");
 
-    const tgs = [...m.tg];
-    if (isTwin) {
-      tgs.push(
-        twin === "dcda"
-          ? { l: "DCDA", c: "b" }
-          : twin === "mcda"
-            ? { l: "MCDA", c: "v" }
-            : { l: "MCMA", c: "r" },
-      );
-    }
-    if (da) tgs.push({ l: "Con dạ", c: "a" });
-    let tgH = tgs
-      .map((g) => `<span class="ms-tag${g.c ? ` ${g.c}` : ""}">${g.l}</span>`)
-      .join("");
-    if (m.vx?.length) tgH += '<span class="ms-tag g">💉 Vaccine</span>';
-
     const desc = [m.nt, m.nt_dc || m.nt_mc, us?.join("\n"), bl?.join("\n"), m.vx?.join("\n")]
       .filter(Boolean)
       .join("\n\n");
@@ -165,7 +149,6 @@ export function buildSchedule(
       bl,
       ex,
       noteStr,
-      tgHtml: tgH,
       calIndex: ci,
     });
   });

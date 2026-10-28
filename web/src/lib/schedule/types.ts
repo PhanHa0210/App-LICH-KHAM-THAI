@@ -55,7 +55,6 @@ export interface BuiltRow extends Milestone {
   bl: string[];
   ex: string[];
   noteStr: string;
-  tgHtml: string;
   calIndex: number;
 }
 
