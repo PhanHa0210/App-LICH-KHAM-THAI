@@ -5,47 +5,63 @@ type Summary = BuildScheduleResult["summary"];
 
 interface ScheduleHeaderProps {
   summary: Summary | null;
-  phone: string;
   onEdit: () => void;
   editing?: boolean;
 }
 
-/** Thông tin thai kỳ, xếp dọc. Chỉnh sửa mở màn thiết lập. */
-export default function ScheduleHeader({ summary, phone, onEdit, editing }: ScheduleHeaderProps) {
-  const rows = infoRows(summary, phone);
+/** Thẻ thai kỳ để xem và chia sẻ, không hiển thị thông tin liên hệ. */
+export default function ScheduleHeader({ summary, onEdit, editing }: ScheduleHeaderProps) {
+  const stats = summary ? [
+    { label: "Lần khám", value: summary.nR },
+    { label: "Siêu âm", value: summary.nU },
+    { label: "Vaccine", value: summary.nVx },
+  ] : [];
 
   return (
     <div className="lk-info-page">
-      <div className="lk-greet">
-        <div className="lk-kicker">Thông tin</div>
-        <h1>Thai kỳ của mẹ</h1>
-      </div>
-      <div className="lk-info">
-        {rows.map((row) => (
-          <div key={row.label} className={`lk-info-row${row.mark ? " mark" : ""}`}>
-            <span>{row.label}</span>
-            <strong>{row.value}</strong>
-          </div>
-        ))}
-      </div>
+      <section className="lk-info-card" aria-labelledby="lk-info-title">
+        <header className="lk-info-heading">
+          <h1 id="lk-info-title">Thai kỳ của mẹ</h1>
+        </header>
+        {summary ? (
+          <>
+            <div className="lk-info-age">
+              <span>Tuổi thai</span>
+              <strong>{summary.gaStr}</strong>
+              <span className="lk-info-date">Hôm nay · {summary.fdTd}</span>
+            </div>
+            <dl className="lk-info-details">
+              <div className="lk-info-due">
+                <dt>Ngày dự sinh</dt>
+                <dd>{summary.fdEdd}</dd>
+              </div>
+              <div>
+                <dt>Loại thai</dt>
+                <dd>{summary.twinLabel}</dd>
+              </div>
+              <div>
+                <dt>Lần mang thai</dt>
+                <dd>{summary.parityLabel}</dd>
+              </div>
+            </dl>
+            <div className="lk-info-upcoming">
+              <div className="lk-kicker">Còn lại</div>
+              <dl className="lk-info-stats">
+                {stats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </>
+        ) : (
+          <p className="lk-info-unavailable">Chưa có thông tin thai kỳ. Mẹ cập nhật thông tin để xem nhé.</p>
+        )}
+      </section>
       <Button onClick={onEdit} loading={editing} loadingLabel="Đang mở thông tin…">Chỉnh sửa thông tin</Button>
       <p className="lk-info-note">BSCKII Nguyễn Trọng Hùng — Bệnh Viện Phụ Sản Trung Ương</p>
     </div>
   );
-}
-
-function infoRows(summary: Summary | null, phone: string) {
-  const rows = [{ label: "Số điện thoại", value: phone, mark: false }];
-  if (!summary) return rows;
-  return [
-    ...rows,
-    { label: "Hôm nay", value: summary.fdTd, mark: false },
-    { label: "Thai hiện tại", value: summary.gaStr, mark: true },
-    { label: "Ngày dự sinh", value: summary.fdEdd, mark: true },
-    { label: "Còn lần khám", value: String(summary.nR), mark: false },
-    { label: "Siêu âm", value: String(summary.nU), mark: false },
-    { label: "Vaccine", value: String(summary.nVx), mark: false },
-    { label: "Loại thai", value: summary.twinLabel, mark: false },
-    { label: "Lần mang thai", value: summary.parityLabel, mark: false },
-  ];
 }

@@ -1,5 +1,5 @@
 #lckt .lk-btn { position: relative; }
-#lckt .lk-btn[aria-busy="true"] { cursor: wait; background: #b34262; }
+#lckt .lk-btn[aria-busy="true"] { cursor: wait; background: var(--c-primary-dark); }
 #lckt .lk-btn[aria-busy="true"] .lk-btn-content { visibility: hidden; }
 #lckt .lk-btn-progress {
   position: absolute;
@@ -29,7 +29,7 @@
   padding: 10px 12px;
   border: 1px solid #efc4d1;
   border-radius: 12px;
-  background: #fff0f4;
+  background: var(--c-primary-soft);
   color: #9e304e;
   font-size: .84rem;
   line-height: 1.5;
@@ -83,18 +83,18 @@
   width: 52px;
   height: 52px;
   border-width: 3px;
-  border-color: #ecd0db;
-  border-top-color: #b34262;
-  border-right-color: #d54561;
+  border-color: var(--c-primary-border);
+  border-top-color: var(--c-primary-dark);
+  border-right-color: var(--c-primary);
 }
 .lk-loading-center p {
   margin: 0;
-  color: #9e3758;
+  color: var(--c-primary-dark);
   font-size: 16px;
   font-weight: 800;
   line-height: 1.5;
 }
-.lk-loading-center > span { display: block; margin-top: 6px; color: #805b6b; font-size: 13px; }
+.lk-loading-center > span { display: block; margin-top: 6px; color: var(--lk-text-secondary); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) {
   .lk-spinner { animation: lk-loading-spin .8s linear infinite; will-change: transform; }
   .lk-loading-overlay { transition: opacity 180ms ease; }

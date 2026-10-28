@@ -32,8 +32,8 @@ export default function LoginClient() {
   }
 
   return (
-    <form onSubmit={onSubmit} aria-busy={loading}>
-      <div className="lk-field" style={{ marginTop: 12 }}>
+    <form className="lk-login-form" onSubmit={onSubmit} aria-busy={loading}>
+      <div className="lk-field">
         <label htmlFor="lkPhone">Số điện thoại</label>
         <input
           id="lkPhone"
@@ -41,6 +41,8 @@ export default function LoginClient() {
           type="tel"
           inputMode="numeric"
           autoComplete="tel"
+          aria-describedby="lk-phone-hint"
+          aria-invalid={error ? true : undefined}
           placeholder="0901234567"
           value={phone}
           disabled={loading}
@@ -48,7 +50,7 @@ export default function LoginClient() {
           required
         />
       </div>
-      <p style={{ fontSize: "0.82rem", color: "#716b7b", margin: "8px 0 0" }}>
+      <p id="lk-phone-hint" className="lk-login-hint">
         Số đã dùng trước đó sẽ mở lại đúng lịch khám.
       </p>
       {error ? (

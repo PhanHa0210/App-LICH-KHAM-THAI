@@ -25,15 +25,15 @@ export default function SetupForm({
     <div id="lckt" className="lk-page-setup">
       <div className="lk-wrap">
         <ClinicBrand />
-        <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
+        <div className="lk-setup-actions">
           <IconButton variant="ghost" onClick={changePhone} disabled={busy} aria-busy={phase === "leaving" || undefined}>
             {phase === "leaving" ? "Đang đổi số…" : "Đổi số"}
           </IconButton>
         </div>
 
         <div className="lk-head">
-          <h2>Lịch Khám Thai & Những điều lưu ý</h2>
-          <p>BSCKII: Nguyễn Trọng Hùng - Bệnh Viện Phụ Sản Trung Ương</p>
+          <h2>{isEditing ? "Thông tin thai kỳ" : "Thiết lập thai kỳ"}</h2>
+          <p>BSCKII Nguyễn Trọng Hùng — Bệnh Viện Phụ Sản Trung Ương</p>
         </div>
 
         <div className="lk-card">

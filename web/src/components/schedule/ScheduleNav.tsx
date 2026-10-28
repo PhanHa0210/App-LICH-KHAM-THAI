@@ -1,3 +1,5 @@
+import IconButton from "@/components/ui/IconButton";
+
 export type ScheduleTab = "soon" | "info";
 
 const ITEMS: { id: ScheduleTab; label: string; d: string }[] = [
@@ -23,9 +25,9 @@ export default function ScheduleNav({
   return (
     <nav className="lk-bottom-nav" aria-label="Điều hướng">
       {ITEMS.map((item) => (
-        <button
+        <IconButton
           key={item.id}
-          type="button"
+          variant="nav"
           className={tab === item.id ? "on" : ""}
           aria-current={tab === item.id ? "page" : undefined}
           onClick={() => onChange(item.id)}
@@ -34,7 +36,7 @@ export default function ScheduleNav({
             <path d={item.d} />
           </svg>
           {item.label}
-        </button>
+        </IconButton>
       ))}
     </nav>
   );

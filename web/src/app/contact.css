@@ -1,8 +1,8 @@
 .lk-contact {
-  --contact-accent: #d54561;
-  --contact-accent-dark: #b34262;
-  --contact-soft: #fff0f4;
-  --contact-border: #f1dce3;
+  --contact-accent: var(--c-primary);
+  --contact-accent-dark: var(--c-primary-dark);
+  --contact-soft: var(--c-primary-soft);
+  --contact-border: var(--c-primary-border);
   position: fixed;
   right: calc(14px + env(safe-area-inset-right, 0px));
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -74,7 +74,7 @@
   padding: 14px 10px 10px;
   border: 1px solid #fff;
   border-radius: 20px;
-  color: #292638;
+  color: var(--lk-text);
   background: rgba(255, 250, 252, 0.96);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -83,7 +83,7 @@
 .lk-contact-panel[hidden] { display: none; }
 .lk-contact-panel p {
   margin: 0 8px 8px;
-  color: #8b6177;
+  color: var(--lk-text-secondary);
   font-size: 12px;
   font-weight: 800;
 }
@@ -100,7 +100,7 @@
 }
 .lk-contact-panel a:hover { background: var(--contact-soft); }
 .lk-contact-panel strong { display: block; font-size: 14px; }
-.lk-contact-panel small { display: block; margin-top: 2px; color: #716b7b; font-size: 11px; }
+.lk-contact-panel small { display: block; margin-top: 2px; color: var(--lk-text-muted); font-size: 11px; }
 .lk-contact-icon {
   display: grid;
   place-items: center;
