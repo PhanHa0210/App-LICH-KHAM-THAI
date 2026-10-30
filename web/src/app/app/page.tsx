@@ -6,6 +6,8 @@ import { createAdminClient, MISSING_SERVICE_ROLE } from "@/lib/supabase/server";
 import { dif, pd, vnTodayYmd } from "@/lib/schedule/date";
 import { redirect } from "next/navigation";
 
+export const dynamic = "force-dynamic";
+
 export default async function AppPage() {
   const phone = readPhone();
   if (!phone) redirect("/login");

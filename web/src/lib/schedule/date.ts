@@ -12,9 +12,9 @@ export function vnTodayYmd(): string {
       day: "2-digit",
     }).format(new Date());
   } catch {
-    const n = new Date();
+    const n = new Date(Date.now() + 7 * 60 * 60 * 1000);
     const p2 = (x: number) => String(x).padStart(2, "0");
-    return `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`;
+    return `${n.getUTCFullYear()}-${p2(n.getUTCMonth() + 1)}-${p2(n.getUTCDate())}`;
   }
 }
 
